@@ -86,6 +86,12 @@ func _run() -> void:
 		"one review card for the habit, got %s" % [cards])
 	_check(Review.cards(0).is_empty(), "a week with no needles has no card")
 
+	# --- week 1 caps needles at 2 a day, then 6 ---
+	GameClock.day = 4
+	_check(Needles.max_today() == 2, "week 1: 2 needles a day")
+	GameClock.day = 8
+	_check(Needles.max_today() == 6, "from day 8: 6 a day")
+
 	# --- needles never come on day 1 ---
 	GameClock.day = 1
 	_check(not Needles._allowed(), "no needles on day 1")

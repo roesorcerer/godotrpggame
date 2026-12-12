@@ -20,6 +20,9 @@ const AFTER_DRINKING_BONUS := 0.15     ## the day after a drinking night
 const MESS_BONUS := 0.05               ## Proposed: each need left undone in the house
 const DINNER_CHANCE := 0.70
 const MAX_PER_DAY := 6
+## Week 1 (days 2-7) is the honeymoon and the tutorial: needles stay rare.
+const MAX_PER_DAY_WEEK1 := 2
+const WEEK1_LAST_DAY := 7
 ## Clock jumps longer than this are scene cuts (sleep, story), not actions.
 const MAX_ACTION_MINUTES := 240
 
@@ -92,10 +95,14 @@ func _allowed() -> bool:
 	return not _busy \
 		and GameClock.day >= FIRST_DAY \
 		and not GameState.day_off \
-		and GameState.needles_today < MAX_PER_DAY \
+		and GameState.needles_today < max_today() \
 		and not GameClock.is_paused() \
 		and not Story.is_playing() \
 		and Mom.player_in_house()
+
+
+func max_today() -> int:
+	return MAX_PER_DAY_WEEK1 if GameClock.day <= WEEK1_LAST_DAY else MAX_PER_DAY
 
 
 func _try(when: NeedleData.When, chance: float) -> void:
