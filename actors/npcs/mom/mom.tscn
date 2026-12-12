@@ -408,7 +408,7 @@ start_hour = 7
 place = &"ranch_interior"
 spot = &"MomStove"
 pose = &"cook"
-small_talk = Array[String](["Eggs or nothing. Those are the options.", "Go get your brother up."])
+small_talk = Array[String](["Sit. Talk to me. Bruce just grunts, at least you have opinions.", "Do I look tired? Don't answer that. You'd tell me the truth.", "Eggs again. Don't make that face, I'm doing my best here."])
 
 [sub_resource type="Resource" id="SB_tv_am"]
 script = ExtResource("11_block")
@@ -417,7 +417,7 @@ days = 1
 place = &"ranch_interior"
 spot = &"couch"
 pose = &"sit_legsout"
-small_talk = Array[String](["Shh. My show.", "Sit with me a minute. You never sit with me."])
+small_talk = Array[String](["Sit with me a minute. You never sit with me.", "She's taking him back. Watch. That's what we do.", "Her husband's worse than Bruce. That's saying something."])
 
 [sub_resource type="Resource" id="SB_couch_out"]
 script = ExtResource("11_block")
@@ -435,7 +435,7 @@ days = 1
 place = &"ranch"
 spot = &"MomWoodpile"
 pose = &"chop_right"
-small_talk = Array[String](["Stand back. This thing's dull as hell.", "Somebody in this family has to keep us warm."])
+small_talk = Array[String](["Somebody in this family has to keep us warm.", "Your dad never chopped a log in his life. Neither does Bruce, turns out.", "Look at me. Pioneer woman. Tell me I look good doing this."])
 
 [sub_resource type="Resource" id="SB_bed_tv"]
 script = ExtResource("11_block")
@@ -444,7 +444,7 @@ days = 2
 place = &"ranch_second_floor_interior"
 spot = &"momside"
 pose = &"lie"
-small_talk = Array[String](["Close the door, baby. The light hurts.", "Not now. Tell Oscar I'll make it up to him."])
+small_talk = Array[String](["Close the door, babe. The light hurts.", "Bring me a water? You're the only one who ever does.", "Don't look at me like that. You'd drink too, married to him."])
 
 [sub_resource type="Resource" id="SB_stack"]
 script = ExtResource("11_block")
@@ -453,7 +453,7 @@ days = 1
 place = &"ranch_interior"
 spot = &"MomFireplace"
 pose = &"idle_up"
-small_talk = Array[String](["By the hearth. No, the other way."])
+small_talk = Array[String](["By the hearth. No, the other— God, you're just like your father."])
 
 [sub_resource type="Resource" id="SB_cook_pm"]
 script = ExtResource("11_block")
@@ -462,7 +462,7 @@ days = 1
 place = &"ranch_interior"
 spot = &"MomStove"
 pose = &"cook"
-small_talk = Array[String](["Dinner's at six. Wash your hands.", "Don't hover, you're making me nervous."])
+small_talk = Array[String](["Taste this. Be honest. No, be nice.", "Bruce didn't even notice my hair. You noticed, right?", "Don't hover, you're making me nervous."])
 
 [sub_resource type="Resource" id="SB_dinner"]
 script = ExtResource("11_block")
@@ -471,7 +471,7 @@ days = 1
 place = &"ranch_interior"
 spot = &"MomChair"
 pose = &"sit_legsout"
-small_talk = Array[String](["Eat. You're all bones.", "Oscar, elbows."])
+small_talk = Array[String](["Eat. People will think I don't feed you.", "Kick me under the table if he starts. I mean it."])
 
 [sub_resource type="Resource" id="SB_dishes"]
 script = ExtResource("11_block")
@@ -480,7 +480,7 @@ days = 1
 place = &"ranch_interior"
 spot = &"MomSink"
 pose = &"cook"
-small_talk = Array[String](["Leave it, I've got it. ...Actually, dry."])
+small_talk = Array[String](["Leave it, I've got it. ...Actually, dry. Keep me company.", "I went out with a guy once who did dishes. Didn't last. The good ones never do."])
 
 [sub_resource type="Resource" id="SB_tv_pm"]
 script = ExtResource("11_block")
@@ -489,7 +489,7 @@ days = 1
 place = &"ranch_interior"
 spot = &"couch"
 pose = &"sit_legsout"
-small_talk = Array[String](["Come watch with me. Just one episode."])
+small_talk = Array[String](["Come watch with me, babe. I hate watching alone.", "You're the only one in this house who gets my jokes.", "Promise you won't be one of those kids who never calls their mom."])
 
 [sub_resource type="Resource" id="SB_couch_night"]
 script = ExtResource("11_block")
@@ -541,7 +541,7 @@ parameters/MoveStateMachine/Walk/blend_position = Vector2(0, 0)
 [node name="Talk" type="Area2D" parent="." unique_id=1765456214]
 script = ExtResource("9_talk")
 npc_id = &"mom"
-small_talk = Array[String](["Did you do your chores?", "Don't track mud in.", "Bruce'll be home late."])
+small_talk = Array[String](["Where've you been all day? I had stuff to tell you.", "Don't track mud in. I just did that floor. Well. Somebody did.", "Bruce is out again. Don't ask me where. I don't want to know."])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Talk" unique_id=597104362]
 visible = false

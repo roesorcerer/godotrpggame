@@ -182,7 +182,7 @@ position = Vector2(688, -136)
 script = ExtResource("21_doorgd")
 target_scene = "uid://ywkftw82d4ug"
 target_spawn = &"Spawn_FromRanch"
-prompt = "Go to Alder Grove"
+prompt = "Walk up to Alder Hollow"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/ToAlderGrove" unique_id=1490449641]
 shape = SubResource("RectangleShape2D_exit")

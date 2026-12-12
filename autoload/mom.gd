@@ -37,7 +37,7 @@ func _ready() -> void:
 
 
 ## --- good days and bad days (A-26) ------------------------------------------
-## A good day: Mom is able to look after the house and Oscar. A bad day: she's
+## A good day: Mom is able to look after the house and you. A bad day: she's
 ## hungover or passed out (GDD 5.7). Her schedule (mom.tscn), family dinner
 ## and who sleeps on the couch all follow this.
 ## TODO(phase-b): set by the drinking-night roll (GDD 5.15, M6) and her dates;
@@ -119,7 +119,7 @@ func _serve_dinner() -> void:
 	if not can_care():
 		EventBus.notice.emit("Six o'clock. Nobody's cooking. Mom's door is shut and the TV's on behind it.")
 		return
-	EventBus.notice.emit("Dinner. Mom makes Oscar's plate.")
+	EventBus.notice.emit("Dinner. Mom sets your plate next to hers.")
 	if not _player_in_house():
 		GameState.skipped_family_dinner = true
 

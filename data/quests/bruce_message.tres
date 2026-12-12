@@ -6,10 +6,10 @@
 script = ExtResource("1_qd")
 id = &"bruce_message"
 display_name = "Bruce's message"
-description = "Bruce wants you to tell Mom he'll be late tonight."
+description = "Bruce wants you to tell Mom he'll be out tonight."
 giver = &"bruce"
-offer_line = "Tell your mom I'm working late. And don't let her start on me."
-done_line = "Late again. Of course he is. Thanks for telling me, hon."
+offer_line = "Tell your mom I'm out tonight. And don't let her start on me."
+done_line = "Out again. Of course he is. What would I do without you?"
 first_day = 3
 goal = 0
 goal_target = &"mom"

@@ -37,7 +37,6 @@ const SOIL_TILES = {
 const NPC_NAMES = {
 	&"mom": "Mom",
 	&"bruce": "Bruce",
-	&"oscar": "Oscar",
 }
 
 ## Display names for place ids (a scene's file name, e.g. alder_grove.tscn ->
@@ -46,15 +45,15 @@ const PLACE_NAMES = {
 	&"ranch": "The Ranch",
 	&"ranch_interior": "The House",
 	&"ranch_second_floor_interior": "Upstairs",
-	&"alder_grove": "Alder Grove",
-	&"cobble_mountain": "Cobble Mountain",
+	&"alder_grove": "Alder Hollow",
+	&"cobble_mountain": "Cobble Creek",
 }
 
 ## Backpack: the first HOTBAR_SIZE slots are the hotbar along the bottom of the
 ## screen. The player starts with BACKPACK_START_SIZE slots; upgrades raise
 ## GameState.backpack_size up to BACKPACK_MAX_SIZE.
 ## These match ui/sprites/backpack_menu.png: 9 slots per row, 3 rows.
-const HOTBAR_SIZE = 9
+const HOTBAR_SIZE = 4
 const BACKPACK_START_SIZE = 18
 const BACKPACK_MAX_SIZE = 27
 

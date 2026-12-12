@@ -3,7 +3,7 @@ extends RefCounted
 
 ## How many in-game minutes each action spends (GDD 5.1). One place to tune
 ## the pace of a day. Systems pass these to GameClock.advance():
-##   GameClock.advance(ActionCosts.minutes(&"feed_oscar"))
+##   GameClock.advance(ActionCosts.minutes(&"listen_mom"))
 ##
 ## Existing ChoreData.minutes and SeatActivity.minutes still work; new
 ## systems read from here instead.
@@ -11,7 +11,6 @@ extends RefCounted
 const MINUTES := {
 	&"water_herbs": 20,
 	&"eat": 20,
-	&"feed_oscar": 30,
 	&"spellbook": 30,
 	&"workbench_step": 60,
 	&"read": 60,

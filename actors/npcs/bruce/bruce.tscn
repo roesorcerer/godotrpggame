@@ -407,7 +407,7 @@ script = ExtResource("11_block")
 start_hour = 7
 place = &"ranch"
 spot = &"BruceFence"
-small_talk = Array[String](["Hold this post straight. No, straight.", "Coyotes got through again last night.", "Hand me that wrench."])
+small_talk = Array[String](["Don't touch that. Go do whatever it is you do.", "Coyotes got through again last night."])
 
 [sub_resource type="Resource" id="ScheduleBlock_barn"]
 script = ExtResource("11_block")
@@ -422,7 +422,7 @@ start_hour = 13
 place = &"ranch_interior"
 spot = &"couch"
 pose = &"sit_legsout"
-small_talk = Array[String](["Move, you're blocking the TV.", "Your mom seen my lighter?", "Shh. This is the good part."])
+small_talk = Array[String](["Move, you're blocking the TV.", "Somebody moved my lighter.", "Shh. This is the good part."])
 
 [sub_resource type="Resource" id="ScheduleBlock_bed"]
 script = ExtResource("11_block")
@@ -481,7 +481,7 @@ parameters/MoveStateMachine/Walk/blend_position = Vector2(0, 0)
 [node name="Talk" type="Area2D" parent="." unique_id=2034342617]
 script = ExtResource("9_talk")
 npc_id = &"bruce"
-small_talk = Array[String](["Hand me that wrench.", "Don't touch my stuff in the barn.", "Your mom seen my lighter?"])
+small_talk = Array[String](["Don't touch my stuff in the barn.", "Somebody moved my lighter."])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Talk" unique_id=584820114]
 visible = false
