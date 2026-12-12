@@ -54,6 +54,9 @@ func _run() -> void:
 	_check(GameClock.clock_hour() == 7, "starts at 7 AM, got %d" % GameClock.clock_hour())
 	_check(GameClock.time_string() == "7:00 AM", "time_string, got %s" % GameClock.time_string())
 	_check(GameClock.weekday_name() == "Mon", "day 1 is Monday")
+	_check(GameClock.date_string() == "Mon, Jun 11", "day 1 is Mon, Jun 11, got %s" % GameClock.date_string())
+	_check(GameClock.date_string(24) == "Wed, Jul 4", "day 24 is the Fourth, got %s" % GameClock.date_string(24))
+	_check(GameClock.date_string(28) == "Sun, Jul 8", "day 28 is the buyout, got %s" % GameClock.date_string(28))
 	_check(_seen_day_started == 1, "day_started fired once at boot, got %d" % _seen_day_started)
 
 	# --- the clock never ticks on its own ---

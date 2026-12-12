@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BeatData" format=3]
+
+[ext_resource type="Script" path="res://data/beat_data.gd" id="1_beat"]
+[ext_resource type="Resource" path="res://dialogue/w1_d01_arrival.dialogue" id="2_dlg"]
+
+[resource]
+script = ExtResource("1_beat")
+id = &"d01_hollow"
+dialogue = ExtResource("2_dlg")
+title = "hollow"
+trigger = 1
+place = &"alder_grove"
+day = 1
+after = &"d01_your_room"
+set_hour = 21
+travel_scene = "res://world/ranch_interior/secondfloor/ranch_second_floor_interior.tscn"
+travel_spawn = &"Spawn_Upstairs"

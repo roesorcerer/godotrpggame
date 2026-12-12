@@ -35,10 +35,15 @@ HUD="*res://ui/hud/hud.tscn"
 Data="*uid://bccw0chb2ebmh"
 Enum="*uid://bqrnnyc50l2mx"
 DialogueManager="*uid://c3rodes2l3gxb"
+Story="*res://autoload/story.gd"
 
 [debug]
 
 gdscript/warnings/unused_signal=0
+
+[dialogue_manager]
+
+runtime/balloon_path="res://ui/dialogue/balloon.tscn"
 
 [display]
 

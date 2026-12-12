@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BeatData" format=3]
+
+[ext_resource type="Script" path="res://data/beat_data.gd" id="1_beat"]
+[ext_resource type="Resource" path="res://dialogue/w1_d01_arrival.dialogue" id="2_dlg"]
+
+[resource]
+script = ExtResource("1_beat")
+id = &"d01_letter"
+dialogue = ExtResource("2_dlg")
+title = "letter"
+trigger = 0
+day = 1
+black_screen = true
+day_off = true
+travel_scene = "res://world/ranch_interior/ranch_interior.tscn"
+travel_spawn = &"Spawn_Interior"

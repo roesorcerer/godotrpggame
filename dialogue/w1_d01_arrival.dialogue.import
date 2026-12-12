@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b2bw7una1270y"
+path="res://.godot/imported/w1_d01_arrival.dialogue-7061deb45fd3cab415b7b9673f38dab4.tres"
+
+[deps]
+
+source_file="res://dialogue/w1_d01_arrival.dialogue"
+dest_files=["res://.godot/imported/w1_d01_arrival.dialogue-7061deb45fd3cab415b7b9673f38dab4.tres"]
+
+[params]
+
+defaults=true

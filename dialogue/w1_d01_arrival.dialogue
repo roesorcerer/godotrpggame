@@ -1,0 +1,133 @@
+# Beat 1: Dad's letter / the drive up / evening at Alder Hollow
+# Day 1, Mon, Jun 11, 2001. Workbench 3.3 beat 1. Story only: no checks (GDD row 86).
+# Each title is one scene; the game starts each one where it happens.
+# Response tags (read by the voice system once it exists, not yet built):
+#   [#voice=sight|grit|heart|nerve]  +1 point to that voice (GDD row 65)
+#   [#teen_time=MINUTES]             counts toward the Be a teen goal (GDD 5.0)
+
+~ letter
+
+The back seat smells like vanilla air freshener and old cigarettes. [ID:w1_d01_letter_001]
+Mom's burned CD skips on track four. She sings over the skip like it isn't there. [ID:w1_d01_letter_002]
+The envelope has your name on it in Dad's handwriting. All capitals, like always. [ID:w1_d01_letter_003]
+Dad: Hey kiddo. [ID:w1_d01_letter_004]
+Dad: I'm no good at letters, so I'm keeping this short like you always tell me to. [ID:w1_d01_letter_005]
+Dad: By the time you read this you'll be on the road with your mom. Let her pick the music. Trust me. [ID:w1_d01_letter_006]
+Dad: I'm going somewhere for a while to get my head right. A real place this time, with doctors. [ID:w1_d01_letter_007]
+Dad: I'm not going to say how long. I said a number before and got it wrong. [ID:w1_d01_letter_008]
+Dad: I know you did a lot of the grown-up stuff at our house. More than you should have. That was supposed to be my job. [ID:w1_d01_letter_009]
+Dad: You did the right thing. Whatever anybody says, I need you to know that. [ID:w1_d01_letter_010]
+Dad: Eat something green once a week. Wear the jacket. And don't let anybody tell you that you were too much trouble. You were the easiest part of my life. [ID:w1_d01_letter_011]
+Dad: Be good for your mom. [ID:w1_d01_letter_012]
+Dad: Love, Dad. [ID:w1_d01_letter_013]
+Dad: P.S. There are four double A's in the envelope for the Game Boy. Don't tell your mom I spent money on batteries. [ID:w1_d01_letter_014]
+do GameState.set_flag(&"d01_letter_read")
+- Read it again. [#voice=heart] [ID:w1_d01_letter_r01]
+	You read it again. The second time, you only read the end. [ID:w1_d01_letter_015]
+	Dad: Be good for your mom. [ID:w1_d01_letter_016]
+- Fold it small and put it away. [#voice=grit] [ID:w1_d01_letter_r02]
+	Into quarters, then eighths, then the zip pocket of your bag. [ID:w1_d01_letter_017]
+	You've gotten good at putting things away. [ID:w1_d01_letter_018]
+- "Why didn't he just call?" [#voice=nerve] [ID:w1_d01_letter_r03]
+	Mom: Oh, look, babe, the lake! You can see the whole lake from up here. [ID:w1_d01_letter_019]
+	She turns the music up. [ID:w1_d01_letter_020]
+- Watch Mom in the rearview mirror. [#voice=sight] [ID:w1_d01_letter_r04]
+	She's been watching you read. Her eyes go back to the road a second too late. [ID:w1_d01_letter_021]
+=> drive
+
+~ drive
+
+The road climbs. Pines close in on both sides, then open onto nothing. [ID:w1_d01_drive_001]
+The radio cuts into the song: rolling blackouts possible this afternoon across Northern California. Mom turns it off. [ID:w1_d01_drive_002]
+Mom: Your dad never took you anywhere up here, did he? Well. Now you've got me. [ID:w1_d01_drive_003]
+Mom: Bruce snores like a leaf blower, by the way. I'm just warning you. Walls are thin. [ID:w1_d01_drive_004]
+At a turnout on the last curve there's a little white cross with faded plastic flowers. Mom doesn't look at it. [ID:w1_d01_drive_005]
+=> gas_station
+
+~ gas_station
+
+Cobble Creek is a gas station, a strip mall and a post office, and then it's over. [ID:w1_d01_gas_001]
+Mom pulls in at the pumps and digs for her wallet. [ID:w1_d01_gas_002]
+Mom: Run in and get yourself a slushie. Blue, right? I know you. [ID:w1_d01_gas_003]
+There's a payphone by the ice machine. Someone has scratched a phone number into the metal and then scratched it out. [ID:w1_d01_gas_004]
+At the counter Mom adds a disposable camera to the pile. [ID:w1_d01_gas_005]
+Mom: For memories. First day of the rest of our lives. Smile, babe. [ID:w1_d01_gas_006]
+The flash goes off before you're ready. [ID:w1_d01_gas_007]
+=> END
+
+~ house
+
+Mom: Okay. Okay okay okay. Welcome home. [ID:w1_d01_house_001]
+Mom: Kitchen, living room, bathroom's down the hall, don't use the left tap, it screams. Upstairs is you. [ID:w1_d01_house_002]
+Mom: I know it needs work. Everything good needs work. [ID:w1_d01_house_003]
+Bruce is in the doorway with a beer, looking at the boxes, not at you. [ID:w1_d01_house_004]
+Bruce: Boxes don't stay in the hall. [ID:w1_d01_house_005]
+Bruce: And the barn's mine. Nobody goes in the barn. [ID:w1_d01_house_006]
+Mom: He's sweet once you get to know him. [ID:w1_d01_house_007]
+Mom: I'm still getting to know him. [ID:w1_d01_house_008]
+=> END
+
+~ your_room
+
+The room is small and slanted under the roof. There's a bed, a desk, and a window that looks at the pines. [ID:w1_d01_room_001]
+Mom: It's yours, babe. Your own room. Tell me you love it. [ID:w1_d01_room_002]
+- "It's perfect." [#voice=heart] [ID:w1_d01_room_r01]
+	Mom: See? I knew it. I knew you'd get it. [ID:w1_d01_room_003]
+	do Mom.change(2)
+- Check the door. [#voice=sight] [ID:w1_d01_room_r02]
+	There's no lock. There are two holes in the wood where a lock used to be. [ID:w1_d01_room_004]
+	Mom: What are you looking at? Come look at the view. [ID:w1_d01_room_005]
+- Start unpacking. [#voice=grit] [ID:w1_d01_room_r03]
+	Everything you own fits in two boxes. It always has. [ID:w1_d01_room_006]
+	Mom: You don't have to do that right now. Nobody's making you. [ID:w1_d01_room_007]
+- "Can I call Dad from here?" [#voice=nerve] [ID:w1_d01_room_r04]
+	Mom: The phone's not hooked up yet. [ID:w1_d01_room_008]
+	Mom: And he's not somewhere you can call. That's the whole point. [ID:w1_d01_room_009]
+Mom: Get changed. We're going out. It's a celebration. [ID:w1_d01_room_010]
+=> END
+
+~ hollow
+
+Bruce stays behind. Somebody's got to watch the place, he says, and opens another beer. [ID:w1_d01_hollow_001]
+So it's just you and Mom, up a dirt road to a painted sign: ALDER HOLLOW. Some of the letters have been painted over twice. [ID:w1_d01_hollow_002]
+The pool is green-blue and steaming a little in the evening air. Somebody's radio is playing oldies. Kids are shrieking in the shallow end. [ID:w1_d01_hollow_003]
+Mom: Isn't it something? I came up here when I was your age. One whole summer. Best summer of my life. [ID:w1_d01_hollow_004]
+A woman with flour on her shirt pushes a paper plate into your hands before you've said a word. [ID:w1_d01_hollow_005]
+Dot: Peach. Still warm. Eat. [ID:w1_d01_hollow_006]
+Dot: Now. Who are you? [ID:w1_d01_hollow_007]
+An old man in a ball cap leans on the lodge railing. [ID:w1_d01_hollow_008]
+Benny: You know, when I was a boy this pool was so full of people you couldn't see the water. Folks drove up from the city just to sit in it. [ID:w1_d01_hollow_009]
+Benny: Lady lost a diamond ring in the deep end in fifty-two. Never found it. I still look, sometimes. [ID:w1_d01_hollow_010]
+do GameState.change_spirit(6)
+- Cannonball into the pool in your clothes. [#voice=nerve] [#teen_time=60] [ID:w1_d01_hollow_r01]
+	The water is warm. Warmer than it should be. [ID:w1_d01_hollow_011]
+	When you come up, Mom is laughing louder than anyone. She takes your picture with the disposable camera. [ID:w1_d01_hollow_012]
+- Sit with Dot and finish the pie. [#voice=heart] [ID:w1_d01_hollow_r02]
+	Dot: Slow down, honey. There's more where that came from. There's always more. [ID:w1_d01_hollow_013]
+	She asks where you're from, and she listens to the whole answer. [ID:w1_d01_hollow_014]
+- Help the young guy stacking chairs. [#voice=grit] [ID:w1_d01_hollow_r03]
+	He hands you a chair without looking up. [ID:w1_d01_hollow_015]
+	Kevin: Not that one. Leg's busted. Don't sit on it. [ID:w1_d01_hollow_016]
+	Kevin: Most of them are busted. [ID:w1_d01_hollow_017]
+- Watch the grown-ups. [#voice=sight] [ID:w1_d01_hollow_r04]
+	Benny laughs at his own stories. Dot watches him when he isn't looking, like she's counting something. [ID:w1_d01_hollow_018]
+	Half the cabins up the hill are dark. A letter is pinned under the snack bar register. The letterhead says MAYACAMAS STEAM AND POWER. [ID:w1_d01_hollow_019]
+The lodge lights come on. Benny calls bingo, and the whole room shouts it back at him. [ID:w1_d01_hollow_020]
+Benny: B-twelve! B for what? [ID:w1_d01_hollow_021]
+Everyone: B for BENNY! [ID:w1_d01_hollow_022]
+Mom shouts it loudest. She grabs your hand under the table and squeezes it. [ID:w1_d01_hollow_023]
+=> END
+
+~ night
+
+Mom stops in your doorway on her way to bed. She's still humming the bingo song. [ID:w1_d01_night_001]
+Mom: Best day. Wasn't it the best day? [ID:w1_d01_night_002]
+Mom: We're going to be so happy here. You and me. [ID:w1_d01_night_003]
+Mom: Right, babe? [ID:w1_d01_night_004]
+- "Right." [#voice=heart] [ID:w1_d01_night_r01]
+	Mom: That's my kid. [ID:w1_d01_night_005]
+- Pretend to be asleep. [#voice=grit] [ID:w1_d01_night_r02]
+	Mom: Okay. Okay. Night, then. [ID:w1_d01_night_006]
+She leaves the door open a crack. Down the hall, Bruce starts to snore. [ID:w1_d01_night_007]
+do GameState.set_flag(&"d01_done")
+=> END

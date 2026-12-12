@@ -120,6 +120,8 @@ func _on_anchor_reached(anchor: StringName) -> void:
 ## them worse (more guilt).
 ## On a bad day there's no dinner to miss: no plate, and no penalty for it.
 func _serve_dinner() -> void:
+	if GameState.eating_out:
+		return   # a story beat took the family out tonight
 	if not can_care():
 		EventBus.notice.emit("Six o'clock. Nobody's cooking. Mom's door is shut and the TV's on behind it.")
 		return
