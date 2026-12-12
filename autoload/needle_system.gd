@@ -229,6 +229,8 @@ func answer(kind: String) -> void:
 			return
 	GameState.day_log.append({"kind": "needle",
 		"id": _current.id if _current != null else &"", "answer": kind, "passed": passed})
+	# No voice points per needle; the Friday review counts the habit instead.
+	Review.record_needle_answer(kind)
 
 
 ## Text going into a dialogue script: one line, nothing the parser reads as

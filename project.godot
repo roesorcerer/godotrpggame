@@ -41,6 +41,7 @@ Needles="*res://autoload/needle_system.gd"
 Jar="*res://autoload/jar.gd"
 Searches="*res://autoload/searches.gd"
 Drinking="*res://autoload/drinking.gd"
+Review="*res://autoload/review.gd"
 
 [debug]
 

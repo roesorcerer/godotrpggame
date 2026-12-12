@@ -86,6 +86,10 @@ var stash := 0
 var times_caught := 0
 var punishment := {}
 
+## Needle answers per week, for the Friday review (Review):
+## week -> {answer -> count}.
+var needle_answers := {}
+
 ## Needles drawn today (NeedleSystem caps them). Reset every morning.
 var needles_today := 0
 
@@ -195,6 +199,7 @@ func to_dict() -> Dictionary:
 		"eating_out": eating_out,
 		"voices": voices,
 		"jar": jar,
+		"needle_answers": needle_answers,
 		"drinking": drinking,
 		"stash": stash,
 		"times_caught": times_caught,
@@ -228,6 +233,7 @@ func from_dict(data: Dictionary) -> void:
 	eating_out = bool(data.get("eating_out", false))
 	voices = data.get("voices", {})
 	jar = data.get("jar", {})
+	needle_answers = data.get("needle_answers", {})
 	drinking = data.get("drinking", {})
 	stash = int(data.get("stash", 0))
 	times_caught = int(data.get("times_caught", 0))

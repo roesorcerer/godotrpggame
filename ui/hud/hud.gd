@@ -168,6 +168,11 @@ func _compose_summary(summary: Dictionary) -> String:
 		lines.append("Finished: %s" % ", ".join(quests))
 
 	lines.append("$%d" % GameState.money)
+	# Friday: the review's cards (a stub until the review screen exists).
+	for card in summary.get("review", []):
+		lines.append("")
+		lines.append("Friday review. %s" % card["title"])
+		lines.append(card["text"])
 	return "\n".join(lines)
 
 

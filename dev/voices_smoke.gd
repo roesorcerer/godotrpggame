@@ -74,6 +74,18 @@ func _run() -> void:
 	Needles.answer("see_under")
 	_check(GameState.spirit == (41 if Needles.passed else 37), "seeing under it costs 1 or 5")
 
+	# --- the Friday review counts needle answers (no points per needle) ---
+	GameState.needle_answers = {}
+	GameClock.day = 9
+	var sight_raw := Voices.raw_points(Voices.SIGHT)
+	for a in ["tune_out", "tune_out", "take", "tune_out", "see_under"]:
+		Needles.answer(a)
+	_check(Voices.raw_points(Voices.SIGHT) == sight_raw, "needle answers earn no voice points")
+	var cards := Review.cards()
+	_check(cards.size() == 1 and cards[0]["text"] == "Mostly you tuned it out (Grit): 3 of 5 times.",
+		"one review card for the habit, got %s" % [cards])
+	_check(Review.cards(0).is_empty(), "a week with no needles has no card")
+
 	# --- needles never come on day 1 ---
 	GameClock.day = 1
 	_check(not Needles._allowed(), "no needles on day 1")
