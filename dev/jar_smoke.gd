@@ -83,13 +83,21 @@ func _run() -> void:
 	_check(GameState.fridge.get(&"bread", 0) == 2, "and one loaf with the $3 left, got %d" % GameState.fridge.get(&"bread", 0))
 	_check(Jar.list_budget() == -1, "the list is done")
 
-	# --- paid, but a drinking night raided the can: a list, no freeloader ---
+	# --- paid, but a drinking night raided the can: blamed anyway ---
 	GameState.fridge = {}
 	GameClock.day = 20
+	GameState.spirit = 50
 	GameState.jar = {"paid": 40, "balance": 40}
+	GameState.set_flag(Jar.SHORT_FLAG, false)
 	_check(Jar.vanish(0.5) == 20 and Jar.balance() == 20, "a night takes half the can")
+	_check(GameState.has_flag(Jar.RAIDED_FLAG), "the raid sets jar_raided")
+	var blame := Needles.all().filter(func(n): return n.id == &"mom_grocery_money" and Needles.fits(n))
+	_check(blame.size() == 1, "Mom's 'Where's the grocery money?' needle fits after a raid")
 	Jar.settle()
-	_check(Jar.list_budget() == 20 and not GameState.has_flag(Jar.SHORT_FLAG), "raided: a $20 list, no freeloader")
+	_check(Jar.list_budget() == 20, "raided: a $20 list")
+	_check(GameState.has_flag(Jar.SHORT_FLAG), "raided counts as short: the freeloader comes too")
+	_check(GameState.spirit == 50 + Jar.SHORT_SPIRIT, "and it costs Spirit like short")
+	_check(not GameState.has_flag(Jar.RAIDED_FLAG), "Saturday clears jar_raided")
 	Jar.buy({})
 
 	# --- the power bill shows a week ahead and sets its flag unpaid ---

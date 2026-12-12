@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NeedleData" format=3]
+
+[ext_resource type="Script" path="res://data/needle_data.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+id = &"mom_grocery_money"
+speaker = &"mom"
+line = "Where's the grocery money?"
+reason = "She took it. You watch her remember, and decide not to."
+escalation = "Don't look at me like that. I asked you a question."
+requires_flag = &"jar_raided"
+daily = true

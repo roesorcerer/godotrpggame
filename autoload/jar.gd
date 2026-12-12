@@ -9,8 +9,10 @@ extends Node
 ##    mood, and the "freeloader" needle comes daily until the next Saturday
 ##    (NeedleData.daily, gated on jar_short). Week 1 is meant to come up
 ##    short (decision 94).
-##  - Paid, but a drinking night took money out of the can (vanish()): the
-##    teen still only gets to spend what's left, with no freeloader on top.
+##  - A drinking night can take money out of the can (vanish()). From then
+##    until Saturday Mom asks "Where's the grocery money?" every day (a daily
+##    needle on jar_raided); Sight sees she took it. On Saturday a raided can
+##    counts as short like any other: she blames the teen anyway.
 ##
 ## The fridge calendar also shows the bills (BILLS). Nobody pays them yet;
 ## paying one in town comes with the Cobble Creek map. An unpaid bill sets its
@@ -24,6 +26,7 @@ const PAID_MOOD := 3                   ## GDD 5.17: paying the jar
 const SHORT_MOOD := -5                 ## GDD 5.17: paying short
 const SHORT_SPIRIT := -6               ## GDD 5.17: paying the jar short
 const SHORT_FLAG := &"jar_short"       ## set from a short Saturday to the next one
+const RAIDED_FLAG := &"jar_raided"     ## set when a drinking night takes from the can, until Saturday
 const GROCERY_DIR := "res://data/groceries"
 const LIST_SCENE := preload("res://ui/groceries/grocery_menu.tscn")
 
@@ -120,6 +123,7 @@ func vanish(fraction: float) -> int:
 	var taken := floori(balance() * clampf(fraction, 0.0, 1.0))
 	if taken > 0:
 		GameState.jar["balance"] = balance() - taken
+		GameState.set_flag(RAIDED_FLAG)
 		EventBus.jar_changed.emit()
 	return taken
 
@@ -166,20 +170,21 @@ func settle() -> void:
 		return
 	GameState.jar["settled_day"] = GameClock.day
 	var in_can := balance()
-	if owed() == 0 and in_can >= share():
+	GameState.set_flag(RAIDED_FLAG, false)
+	if in_can >= share():
 		for g in _groceries:
 			Cooking.stock(g.item, g.weekly_packs * g.pack_size)
 		GameState.set_flag(SHORT_FLAG, false)
 		EventBus.notice.emit("Groceries. Mom bangs the bags onto the counter. \"See? Someone in this house helps.\"")
 	else:
+		# Short is short, whoever emptied the can.
+		GameState.change_spirit(SHORT_SPIRIT)
+		Mom.change(SHORT_MOOD)
+		GameState.set_flag(SHORT_FLAG, true)
 		if owed() > 0:
-			GameState.change_spirit(SHORT_SPIRIT)
-			Mom.change(SHORT_MOOD)
-			GameState.set_flag(SHORT_FLAG, true)
 			EventBus.notice.emit("The jar's short. Mom's doing her own shopping. She'll get whatever you can pay for.")
 		else:
-			GameState.set_flag(SHORT_FLAG, false)
-			EventBus.notice.emit("The can is lighter than you left it. Mom shrugs. \"Make a list. We'll get what's there.\"")
+			EventBus.notice.emit("The can is lighter than you left it. Mom looks at you like you know where it went.")
 		GameState.jar["list_budget"] = in_can
 	GameState.jar["paid"] = 0
 	GameState.jar["balance"] = 0
