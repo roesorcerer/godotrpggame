@@ -6,7 +6,6 @@ extends Node
 
 const MINUTES_PER_DAY := 17 * 60       ## 7:00 AM -> midnight (17 hours)
 const START_HOUR := 7
-const BEDTIME_HOUR := 23               ## in bed before this = full rest
 const SUMMER_LENGTH := 28              ## the end-of-summer deadline
 
 const DAY_NAMES := ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -61,6 +60,17 @@ func time_string() -> String:
 	if h12 == 0:
 		h12 = 12
 	return "%d:%02d %s" % [h12, clock_minute(), "AM" if h < 12 else "PM"]
+
+## The summer of 2001 (GDD 11.5): day 1 is Mon, Jun 11, so day 24 is
+## Wed, Jul 4. for_day < 0 means today.
+func date_string(for_day := -1) -> String:
+	var d := day if for_day < 0 else for_day
+	var date := 10 + d
+	var month := "Jun"
+	if date > 30:
+		date -= 30
+		month = "Jul"
+	return "%s, %s %d" % [DAY_NAMES[(d - 1) % 7], month, date]
 
 func weekday() -> int:
 	return (day - 1) % 7

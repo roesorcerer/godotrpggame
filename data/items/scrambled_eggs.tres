@@ -11,5 +11,5 @@ description = "A plate of slightly rubbery eggs. Placeholder icon."
 icon = ExtResource("2_icon")
 category = 5
 max_stack = 10
-gas = 20
+body = 15
 eat_line = "Rubbery, but hot."

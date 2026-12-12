@@ -9,6 +9,6 @@ display_name = "Dust the dining room"
 flavor = "Nobody eats in here, but Mom likes it to look like somebody could."
 room = &"dining_room"
 weekdays = Array[int]([4])
-gas_cost = 5
+body_cost = 4
 minutes = 30
 mood = 2

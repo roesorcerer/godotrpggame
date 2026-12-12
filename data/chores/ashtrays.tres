@@ -9,6 +9,6 @@ display_name = "Empty the ashtrays"
 flavor = "Bruce's Marlboros, three trays deep."
 room = &"living_room"
 weekdays = Array[int]([])
-gas_cost = 3
+body_cost = 4
 minutes = 15
 mood = 2

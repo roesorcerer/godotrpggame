@@ -251,7 +251,7 @@ func _check_oven() -> void:
 	oven.queue_free()
 
 
-## Every dish is food; eating one restores its Gas (Seats do the eating).
+## Every dish is food; eating one restores its Body (Seats do the eating).
 func _check_eating() -> void:
 	for recipe in Cooking.known():
 		var dish := Cooking.result_of(recipe)
@@ -260,12 +260,12 @@ func _check_eating() -> void:
 
 	Inventory.add(&"grilled_cheese", 1)
 	var had := Inventory.count_of(&"grilled_cheese")
-	GameState.gas = 0
+	GameState.body = 0
 	_check(Cooking.eat(&"grilled_cheese"), "eat a grilled cheese")
 	_check(Inventory.count_of(&"grilled_cheese") == had - 1, "it's used up")
-	_check(GameState.gas == Inventory.get_item(&"grilled_cheese").gas, "and restored its Gas")
+	_check(GameState.body == Inventory.get_item(&"grilled_cheese").body, "and restored its Body")
 	_check(not Cooking.eat(&"eggs"), "can't eat raw eggs")
-	GameState.gas = GameState.gas_max
+	GameState.body = GameState.body_max
 
 
 func _fresh_oven(clear_saved := true) -> Oven:

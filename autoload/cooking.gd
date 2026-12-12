@@ -99,13 +99,13 @@ func take_ingredients(recipe: RecipeData) -> bool:
 
 ## --- eating ----------------------------------------------------------------
 
-## Eats one from the backpack (Seats call this - you eat sitting down): restores Gas, says its line. False if there
+## Eats one from the backpack (Seats call this - you eat sitting down): restores Body, says its line. False if there
 ## isn't one or it isn't food.
 func eat(item_id: StringName) -> bool:
 	var item := Inventory.get_item(item_id)
 	if item == null or not item.is_edible() or not Inventory.remove(item_id):
 		return false
-	GameState.restore_gas(item.gas)
+	GameState.change_body(item.body)
 	if item.eat_line != "":
 		EventBus.notice.emit(item.eat_line)
 	return true

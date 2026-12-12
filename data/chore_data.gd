@@ -18,7 +18,8 @@ extends Resource
 ## Days it's on the list, 0 = Mon ... 6 = Sun. Empty means every day.
 @export var weekdays: Array[int] = []
 
-@export_range(0, 30) var gas_cost := 6
+## Body spent doing it. GDD 5.17: housework is 4.
+@export_range(0, 30) var body_cost := 4
 @export_range(5, 240, 5) var minutes := 30
 
 ## How much Mom cares: gained when done, lost when missed.

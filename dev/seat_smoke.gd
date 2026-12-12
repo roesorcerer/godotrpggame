@@ -1,7 +1,7 @@
 extends Node
 
 ## Dev-only smoke test for the kitchen chairs: sitting opens a menu; it offers
-## breakfast in the morning and dinner in the evening, eating restores Gas and
+## breakfast in the morning and dinner in the evening, eating restores Body and
 ## passes the time, a meal can't be eaten twice in one day, food from the
 ## backpack is eaten sitting down, and mirrored chairs face the right way.
 ##   godot --headless --path . res://dev/seat_smoke.tscn
@@ -58,7 +58,7 @@ func _run() -> void:
 	_check(morning != null and morning.prompt == "Eat breakfast",
 			"7 AM offers breakfast, got '%s'" % (morning.prompt if morning != null else "<none>"))
 
-	GameState.gas = 40
+	GameState.body = 40
 	var mins_before := GameClock.minutes
 	seat.interact(player)
 	_check(seat.occupant == player, "E sits you down")
@@ -69,7 +69,7 @@ func _run() -> void:
 	if menu != null:
 		menu.choose("Eat breakfast")
 	await get_tree().process_frame
-	_check(GameState.gas == 60, "breakfast restored 20 Gas, got %d" % GameState.gas)
+	_check(GameState.body == 55, "breakfast restored 15 Body, got %d" % GameState.body)
 	_check(GameClock.minutes == mins_before + 30, "breakfast passed 30 min, got +%d" % (GameClock.minutes - mins_before))
 	_check(GameState.meals_today.has("breakfast"), "breakfast was marked eaten today")
 
@@ -94,7 +94,7 @@ func _run() -> void:
 
 	# --- food from the backpack, eaten sitting down ---
 	Inventory.add(&"mac_and_cheese", 1)
-	GameState.gas = 10
+	GameState.body = 10
 	seat.interact(player)
 	menu = _menu()
 	_check(menu != null and menu.option_texts().has("Eat mac and cheese"), "the table offers your mac and cheese")
@@ -102,10 +102,10 @@ func _run() -> void:
 	if menu != null:
 		menu.choose("Eat mac and cheese")
 	await get_tree().process_frame
-	_check(GameState.gas == 10 + Inventory.get_item(&"mac_and_cheese").gas, "eating it restored its Gas")
+	_check(GameState.body == 10 + Inventory.get_item(&"mac_and_cheese").body, "eating it restored its Body")
 	_check(Inventory.count_of(&"mac_and_cheese") == 0, "and used it up")
 	_check(GameClock.minutes == mins_before + Seat.EAT_MINUTES, "eating takes time")
-	GameState.gas = GameState.gas_max
+	GameState.body = GameState.body_max
 	Inventory.add(&"mac_and_cheese", 1)
 	seat.interact(player)
 	menu = _menu()
@@ -181,15 +181,15 @@ func _check_couch(player: Node2D) -> void:
 	menu = _menu()
 	texts = menu.option_texts() if menu != null else []
 	_check(not texts.has("Read a book"), "one book a day")
-	GameState.gas = 50
+	GameState.spirit = 50
 	var mins := GameClock.minutes
 	if menu != null:
 		menu.choose("Watch TV")
 	await get_tree().process_frame
-	_check(GameState.gas == 58 and GameClock.minutes == mins + 60, "an hour of TV: +8 Gas")
+	_check(GameState.spirit == 55 and GameClock.minutes == mins + 60, "an hour of TV: +5 Spirit")
 	player.stand_up()
 	Inventory.remove(&"pizza", Inventory.count_of(&"pizza"))
-	GameState.gas = GameState.gas_max
+	GameState.body = GameState.body_max
 	couch.queue_free()
 
 

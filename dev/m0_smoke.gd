@@ -3,7 +3,7 @@ extends Node
 ## Dev-only smoke test for the M0 foundation. Not part of the game.
 ## Run headless:
 ##   godot --headless --path . res://dev/m0_smoke.tscn
-## Exits with code 0 if the clock, the day boundary and the Gas rules behave.
+## Exits with code 0 if the clock, the day boundary, and Spirit and Body behave.
 
 var _failures: Array[String] = []
 var _finished := false            ## set by the last line of _run(); a script error skips it
@@ -37,12 +37,10 @@ func _ready() -> void:
 		get_tree().quit(1)
 
 
-## Missed chores cost Mom's mood at bedtime, and her mood decides breakfast,
-## which lifts the Gas cap. These cap tests are about bedtime and dinner, so
-## tick off every chore and pin her mood first to isolate them.
-func _settle_house(mom_mood: int) -> void:
+## Missed chores cost Mom's mood at bedtime. These tests are about sleep, so
+## tick off every chore first to keep the house out of it.
+func _settle_house() -> void:
 	GameState.chores_done = ChoreSystem.all().map(func(c): return String(c.id))
-	GameState.doris["mood"] = mom_mood
 
 
 func _check(condition: bool, label: String) -> void:
@@ -75,46 +73,63 @@ func _run() -> void:
 	# --- the quiet hours window (7-9 AM) ---
 	_check(not GameClock.is_quiet_hours(), "4:40 PM is not quiet hours")
 
-	# --- Gas spending ---
-	GameState.gas = 50
-	_check(GameState.spend_gas(20), "can spend affordable Gas")
-	_check(GameState.gas == 30, "Gas is 30 after spending 20, got %d" % GameState.gas)
-	_check(not GameState.spend_gas(999), "cannot overspend Gas")
-	_check(GameState.gas == 30, "failed spend leaves Gas alone")
+	# --- Spirit and Body: clamped, and an empty meter is announced ---
+	var emptied: Array[StringName] = []
+	EventBus.meter_emptied.connect(func(m): emptied.append(m))
+	GameState.body = 50
+	GameState.change_body(-20)
+	_check(GameState.body == 30, "Body is 30 after spending 20, got %d" % GameState.body)
+	GameState.change_body(-999)
+	_check(GameState.body == 0, "Body stops at 0, got %d" % GameState.body)
+	_check(emptied.size() == 1 and emptied[0] == &"body", "an empty Body is announced, got %s" % [emptied])
+	GameState.change_body(999)
+	_check(GameState.body == GameState.body_max, "food can't fill past the cap")
+	GameState.spirit = 10
+	GameState.change_spirit(5)
+	_check(GameState.spirit == 15 and GameState.is_spirit_low(), "15 Spirit is low, got %d" % GameState.spirit)
 
-	# --- sleeping on time: full rest (isolated from the breakfast bonus) ---
-	_settle_house(Mom.BREAKFAST_MOOD - 1)
+	# --- low Body slows physical work ---
+	GameState.body = GameState.LOW_METER - 1
+	_check(GameState.physical_minutes(60) == 90, "low Body: an hour's work takes 90 min")
+	GameState.body = GameState.body_max
+	_check(GameState.physical_minutes(60) == 60, "normal Body: an hour is an hour")
+
+	# --- early to bed: full rest, and the house still takes its toll ---
+	_settle_house()
+	GameState.spirit = 50
 	var day_before := GameClock.day
 	GameClock.end_day(false)                        # slept at 3:40 PM, before 11 PM
 	_check(GameClock.day == day_before + 1, "day advanced")
 	_check(GameClock.minutes == 0, "clock reset to 6 AM")
 	_check(_seen_day_ended == 1, "day_ended fired once")
 	_check(GameClock.weekday_name() == "Tue", "day 2 is Tuesday")
-	_check(GameState.gas_max == GameState.GAS_BASE_MAX,
-		"full rest keeps the 100 cap, got %d" % GameState.gas_max)
+	_check(GameState.body_max == GameState.METER_MAX,
+		"a full night keeps the 100 cap, got %d" % GameState.body_max)
+	_check(GameState.body == GameState.body_max, "you wake up full")
+	var expected_spirit: int = 50 + GameState.SPIRIT_OVERNIGHT - GameState.DAILY_STRAIN[0]
+	_check(GameState.spirit == expected_spirit,
+		"sleep minus the house's strain: expected %d, got %d" % [expected_spirit, GameState.spirit])
 
-	# --- Mom in a good mood makes breakfast, which lifts the ceiling ---
-	_settle_house(Mom.BREAKFAST_MOOD)
-	GameClock.end_day(false)
-	_check(GameState.gas_max == GameState.GAS_BASE_MAX + GameState.GAS_BONUS_BREAKFAST,
-		"breakfast lifts the cap to 110, got %d" % GameState.gas_max)
-	_check(GameState.gas == GameState.gas_max, "you wake up full")
-
-	# --- skipping dinner ---
-	_settle_house(Mom.BREAKFAST_MOOD - 1)
+	# --- skipping dinner no longer touches sleep (it costs Mom's mood instead) ---
+	_settle_house()
 	GameState.skipped_family_dinner = true
 	GameClock.end_day(false)
-	_check(GameState.gas_max == GameState.GAS_BASE_MAX - GameState.GAS_PENALTY_NO_FAMILY_DINNER,
-		"no dinner costs 20 off the cap, got %d" % GameState.gas_max)
+	_check(GameState.body_max == GameState.METER_MAX, "skipping dinner leaves the cap alone")
 	_check(not GameState.skipped_family_dinner, "dinner flag resets each morning")
 
-	# --- staying up past midnight: reduced cap ---
-	_settle_house(Mom.BREAKFAST_MOOD - 1)
-	# Start after dinner so a missed dinner doesn't stack its own penalty here.
+	# --- in bed at 11 PM: 8 hours, one short ---
+	_settle_house()
+	GameClock.minutes = (23 - GameClock.START_HOUR) * 60
+	GameClock.end_day(false)
+	_check(GameState.body_max == GameState.METER_MAX - GameState.BODY_CAP_PER_HOUR_SHORT,
+		"an hour short lowers the cap to 92, got %d" % GameState.body_max)
+
+	# --- staying up till the clock runs out at midnight: 7 hours, two short ---
+	_settle_house()
 	GameClock.minutes = (19 - GameClock.START_HOUR) * 60
 	GameClock.advance(GameClock.MINUTES_PER_DAY)    # runs the clock out -> passed out
-	_check(GameState.gas_max == GameState.GAS_CAP_PASSED_OUT,
-		"passing out caps Gas at 70, got %d" % GameState.gas_max)
+	_check(GameState.body_max == GameState.METER_MAX - 2 * GameState.BODY_CAP_PER_HOUR_SHORT,
+		"midnight lowers the cap to 84, got %d" % GameState.body_max)
 
 	# --- pause stacking (the HUD holds one while its fade runs) ---
 	while GameClock.is_paused():

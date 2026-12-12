@@ -11,5 +11,5 @@ description = "Crispy outside, gooey inside. Placeholder icon."
 icon = ExtResource("2_icon")
 category = 5
 max_stack = 10
-gas = 25
+body = 15
 eat_line = "Crunchy, gooey, a little burnt on one side. Good anyway."

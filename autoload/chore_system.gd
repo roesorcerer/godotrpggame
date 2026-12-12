@@ -3,8 +3,13 @@ extends Node
 ## Loads every ChoreData in data/chores/ and runs the daily list. Adding a
 ## chore is a .tres file, never a code change.
 ##
-## Each day a few chores are on the list (by weekday). Doing one spends Gas and
-## time and lifts Mom's mood; at bedtime every chore still undone costs mood.
+## The house's needs (GDD 5.6.1). Each day some are showing (by weekday), as
+## mess you can see (MessProp). Doing one spends Body and time and lifts Mom's
+## mood a little. Leaving them costs nothing at bedtime: undone needs give Mom
+## and Bruce more ammunition instead (NeedleSystem.action_chance).
+
+## Mom's mood for any housework (GDD 5.17).
+const HOUSEWORK_MOOD := 2
 
 const CHORE_DIR := "res://data/chores"
 
@@ -50,6 +55,8 @@ func all() -> Array:
 ## --- today's list ---------------------------------------------------------
 
 func is_scheduled_today(chore: ChoreData) -> bool:
+	if GameState.day_off:
+		return false
 	if chore.requires_flag != &"" and not GameState.has_flag(chore.requires_flag):
 		return false
 	return chore.weekdays.is_empty() or chore.weekdays.has(GameClock.weekday())
@@ -74,8 +81,9 @@ func available_in_room(room_id: StringName) -> Array:
 ## --- doing one ------------------------------------------------------------
 
 ## Reasons a chore can't be done, for the prompt. "" means go ahead.
-func blocked_reason(chore: ChoreData) -> String:
-	if GameState.gas < chore.gas_cost:
+## Until the walk home exists (GDD 5.2.2, M6), an empty Body just stops work.
+func blocked_reason(_chore: ChoreData) -> String:
+	if GameState.body <= 0:
 		return "Too tired"
 	return ""
 
@@ -84,22 +92,22 @@ func blocked_reason(chore: ChoreData) -> String:
 func perform(chore: ChoreData) -> bool:
 	if not is_needed(chore) or blocked_reason(chore) != "":
 		return false
-	if not GameState.spend_gas(chore.gas_cost):
-		return false
+	var minutes := GameState.physical_minutes(chore.minutes)   # read before Body drops
+	GameState.change_body(-chore.body_cost)
 
 	credit(chore)
 	# Last: running the clock out ends the day, which settles the list.
-	GameClock.advance(chore.minutes)
+	GameClock.advance(minutes)
 	return true
 
 
-## Tick a chore off without its own Gas and time cost - for when another
+## Tick a chore off without its own Body and time cost - for when another
 ## Returns false if it wasn't on today's list or was already done.
 func credit(chore: ChoreData) -> bool:
 	if chore == null or not is_needed(chore):
 		return false
 	GameState.chores_done.append(String(chore.id))
-	Mom.change(chore.mood)
+	Mom.change(HOUSEWORK_MOOD)
 	GameState.day_log.append({"kind": "chore", "id": chore.id, "name": chore.display_name})
 	EventBus.chore_completed.emit(chore.id)
 	EventBus.chores_changed.emit()
@@ -108,14 +116,10 @@ func credit(chore: ChoreData) -> bool:
 
 ## --- bedtime --------------------------------------------------------------
 
-## Called by GameClock.end_day() before the day rolls over. Charges Mom's mood
-## for what was skipped and writes the outcome into the day summary.
+## Called by GameClock.end_day() before the day rolls over. Writes what got
+## done and what's still waiting into the day summary.
 func close_day(summary: Dictionary) -> void:
 	var missed := remaining()
-	var cost := 0
-	for chore in missed:
-		cost += chore.mood
-	Mom.change(-cost)
 
 	summary["chores_done"] = GameState.chores_done.size()
 	summary["chores_missed"] = missed.map(func(c): return c.display_name)

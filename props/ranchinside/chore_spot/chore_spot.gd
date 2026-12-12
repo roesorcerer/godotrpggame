@@ -22,7 +22,7 @@ func _ready() -> void:
 	if only_chore != &"" and ChoreSystem.get_chore(only_chore) == null:
 		push_warning("%s pins '%s', which is not a chore in data/chores/." % [get_path(), only_chore])
 	EventBus.chores_changed.connect(_refresh)
-	EventBus.gas_changed.connect(func(_c, _m): _refresh())
+	EventBus.body_changed.connect(func(_c, _m): _refresh())
 	_refresh()
 
 
@@ -49,7 +49,7 @@ func get_prompt(_by: Node2D) -> String:
 	var blocked := ChoreSystem.blocked_reason(_offer)
 	if blocked != "":
 		return "%s (%s)" % [_offer.display_name, blocked]
-	return "%s  -%d gas, %dm" % [_offer.display_name, _offer.gas_cost, _offer.minutes]
+	return "%s  -%d Body, %dm" % [_offer.display_name, _offer.body_cost, GameState.physical_minutes(_offer.minutes)]
 
 
 func _on_interact(_by: Node2D) -> void:

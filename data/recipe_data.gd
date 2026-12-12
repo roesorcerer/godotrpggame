@@ -22,7 +22,7 @@ enum Method {STOVETOP, OVEN}
 ## Game minutes from starting until it's ready to eat.
 @export_range(1, 120) var cook_minutes := 15
 
-## The item it makes (data/items/). How much Gas it gives and what the
+## The item it makes (data/items/). How much Body it gives and what the
 ## player says when eating it live on that item.
 @export var result: StringName = &""
 

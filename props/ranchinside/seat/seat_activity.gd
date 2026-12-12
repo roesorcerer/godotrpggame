@@ -29,8 +29,11 @@ extends Resource
 ## Marks this activity done for the day (see GameState.meals_today) so it can't
 ## be repeated until tomorrow. Empty = the activity is always repeatable.
 @export var id: StringName = &""
-## Gas restored when this activity is done (a meal, a rest).
-@export_range(0, 100) var restore_gas := 0
+## Body restored when this activity is done (a meal).
+@export_range(0, 100) var restore_body := 0
+## Spirit restored when this activity is done (TV, a book). Give it an `id`
+## too, so it works once a day and can't be ground (GDD 5.17).
+@export_range(0, 100) var restore_spirit := 0
 ## In-game minutes that pass when this activity is done.
 @export_range(0, 240, 5) var minutes := 0
 ## Narration shown when it's done. Empty = no line.
@@ -42,8 +45,10 @@ func summary() -> String:
 	var parts: Array[String] = []
 	if minutes > 0:
 		parts.append("%d min" % minutes)
-	if restore_gas > 0:
-		parts.append("+%d Gas" % restore_gas)
+	if restore_body > 0:
+		parts.append("+%d Body" % restore_body)
+	if restore_spirit > 0:
+		parts.append("+%d Spirit" % restore_spirit)
 	if id != &"":
 		parts.append("once a day")
 	return ", ".join(parts)

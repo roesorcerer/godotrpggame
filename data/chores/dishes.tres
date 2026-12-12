@@ -9,6 +9,6 @@ display_name = "Do the dishes"
 flavor = "The sink doesn't care whose turn it was."
 room = &"kitchen"
 weekdays = Array[int]([])
-gas_cost = 5
+body_cost = 4
 minutes = 30
 mood = 3

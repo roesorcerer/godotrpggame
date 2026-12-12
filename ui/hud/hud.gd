@@ -1,30 +1,27 @@
 extends CanvasLayer
 
-## Heads-up display: the day, the clock, Gas, Mom and today's chores, money,
-## the interaction prompt, the day-end summary, and the fade between days.
+## Heads-up display, kept quiet: the date, time and money top left, Spirit
+## and Body top right, the 4-slot hotbar along the bottom. Plus the speech
+## box, notices, the interaction prompt, the day-end summary and the fade
+## between days. Every panel takes its look from ui/theme/ui_theme.tres;
+## nothing here is scaled, the whole 640x360 window is.
 
 const FADE_IN_TIME := 0.9
 const FADE_OUT_TIME := 0.45
-const GAS_NOTCHES := 4          ## notches drawn in progress_notches_full_vertical.png
-const GAS_FILL_SECONDS := 0.5
+const METER_FILL_SECONDS := 0.5
 const SPEECH_SECONDS := 5.0
 const NOTICE_SECONDS := 4.0
 
 @onready var _fade: ColorRect = $Fade
-@onready var _day_label: Label = $ClockPanel/DayLabel
-@onready var _time_label: Label = $ClockPanel/TimeLabel
-@onready var _gas_bar: TextureProgressBar = $GasBox/Row/GasBar
-## One Label per slot in the money bar, left to right.
-@onready var _money_digits: Array[Node] = $ClockPanel/MoneyDigits.get_children()
-@onready var _star_button: Button = $ClockPanel/StarButton
-@onready var _chore_list: TextureRect = $ChoreList
-@onready var _chore_title: Label = $ChoreList/Title
-## One Label per box in ui/sprites/quest_list.png, top to bottom.
-@onready var _chore_rows: Array[Node] = $ChoreList/Rows.get_children()
-@onready var _speech: TextureRect = $Speech
-@onready var _speech_label: Label = $Speech/Text
-@onready var _speech_name: Label = $Speech/Name
-@onready var _speech_portrait: TextureRect = $Speech/Portrait
+@onready var _date_label: Label = $Clock/Rows/DateLabel
+@onready var _time_label: Label = $Clock/Rows/TimeLabel
+@onready var _money_label: Label = $Clock/Rows/MoneyLabel
+@onready var _spirit_bar: ProgressBar = $MeterBox/Rows/SpiritBar
+@onready var _body_bar: ProgressBar = $MeterBox/Rows/BodyBar
+@onready var _speech: PanelContainer = $Speech
+@onready var _speech_label: Label = $Speech/Row/Text
+@onready var _speech_name: Label = $Speech/Row/Who/Name
+@onready var _speech_portrait: TextureRect = $Speech/Row/Who/Portrait
 @onready var _prompt: Label = $Prompt
 @onready var _notice: PanelContainer = $Notice
 @onready var _notice_label: Label = $Notice/Text
@@ -33,43 +30,49 @@ const NOTICE_SECONDS := 4.0
 @onready var _summary_body: Label = $Summary/Margin/Rows/Body
 
 var _fade_tween: Tween
-var _gas_tween: Tween
+var _meter_tweens := {}                  ## bar -> its running Tween
 var _speech_id := 0                  ## so an old timer can't hide a newer line
 var _notice_id := 0
 var _holding_pause := false
 var _summary_open := false
 var _backpack_open := false
-var _current_room: StringName = &""       ## last RoomZone the player entered
+var _dialogue_open := false          ## a Dialogue Manager scene is running
+var _prompt_text := ""               ## what the prompt would say if it were shown
 
 
 func _ready() -> void:
 	EventBus.day_started.connect(_on_day_started)
 	EventBus.day_ended.connect(_on_day_ended)
 	EventBus.minute_ticked.connect(_on_minute_ticked)
-	EventBus.gas_changed.connect(_on_gas_changed)
-	_star_button.toggled.connect(func(on: bool): _chore_list.visible = on)
+	EventBus.spirit_changed.connect(func(c, m): _show_meter(_spirit_bar, "Spirit", c, m))
+	EventBus.body_changed.connect(func(c, m): _show_meter(_body_bar, "Body", c, m))
 	$Backpack.toggled.connect(func(open: bool):
 		_backpack_open = open
 		_refresh_hotbar())
 	EventBus.money_changed.connect(_on_money_changed)
 	EventBus.interaction_prompt.connect(_on_interaction_prompt)
-	EventBus.chores_changed.connect(_refresh_house)
-	EventBus.quests_changed.connect(_refresh_house)
 	EventBus.npc_said.connect(_on_npc_said)
 	EventBus.notice.connect(_on_notice)
-	EventBus.mom_mood_changed.connect(func(_m): _refresh_house())
-	EventBus.room_entered.connect(_on_room_entered)
+	EventBus.dialogue_started.connect(func():
+		_dialogue_open = true
+		_refresh_prompt())
+	EventBus.dialogue_finished.connect(func():
+		_dialogue_open = false
+		_refresh_prompt())
 
+	# The scene keeps Fade hidden so it doesn't cover the editor view; the game
+	# needs it on, or no fade (travel, night, story over black) ever shows.
+	_fade.visible = true
 	_fade.color.a = 1.0
 	_summary.visible = false
 	_prompt.text = ""
 	_prompt.visible = false
 	_speech.visible = false
 	_notice.visible = false
-	_on_gas_changed(GameState.gas, GameState.gas_max)
+	_show_meter(_spirit_bar, "Spirit", GameState.spirit, GameState.METER_MAX)
+	_show_meter(_body_bar, "Body", GameState.body, GameState.body_max)
 	_on_money_changed(GameState.money)
 	_refresh_clock()
-	_refresh_house()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -113,10 +116,8 @@ func _on_day_ended(day: int, summary: Dictionary) -> void:
 	_show_summary(day, summary)
 
 
-func _on_day_started(day: int) -> void:
-	_day_label.text = "%s. %d" % [GameClock.weekday_name(), day]
+func _on_day_started(_day: int) -> void:
 	_refresh_clock()
-	_refresh_house()
 
 	# Hold the clock until the player can see the world again. Guarded so a
 	# second day starting mid-fade can't leak a pause request.
@@ -138,7 +139,7 @@ func _on_day_started(day: int) -> void:
 ## --- the day-end summary ---------------------------------------------------
 
 func _show_summary(day: int, summary: Dictionary) -> void:
-	_summary_title.text = "Day %d  ·  %s" % [day, summary.get("weekday", "")]
+	_summary_title.text = GameClock.date_string(day)
 	_summary_body.text = _compose_summary(summary)
 	_summary.visible = true
 	_summary_open = true
@@ -157,22 +158,10 @@ func _compose_summary(summary: Dictionary) -> String:
 
 	var done := int(summary.get("chores_done", 0))
 	var missed: Array = summary.get("chores_missed", [])
-	if done == 0 and missed.is_empty():
-		lines.append("Nothing on the list today.")
-	elif done == 0:
-		lines.append("You didn't do any of your chores.")
-	else:
-		lines.append("%d %s done." % [done, "chore" if done == 1 else "chores"])
+	if done > 0:
+		lines.append("You kept the house going: %d %s." % [done, "thing" if done == 1 else "things"])
 	if not missed.is_empty():
-		lines.append("Skipped: %s" % ", ".join(missed))
-
-	var change := int(summary.get("mood_change", 0))
-	var mood_line := "Mom: %s" % Mom.tier_label()
-	if change > 0:
-		mood_line += "  (warmer)"
-	elif change < 0:
-		mood_line += "  (cooler)"
-	lines.append(mood_line)
+		lines.append("Still waiting: %s" % ", ".join(missed).to_lower())
 
 	var quests: Array = summary.get("quests_done", [])
 	if not quests.is_empty():
@@ -189,81 +178,50 @@ func _on_minute_ticked(_day_minutes: int) -> void:
 
 
 func _refresh_clock() -> void:
+	_date_label.text = GameClock.date_string()
 	_time_label.text = GameClock.time_string()
+	# The quiet hours (7-9 AM) read softer.
 	if GameClock.is_quiet_hours():
-		_time_label.modulate = Color(0.55, 0.82, 0.85)   # the quiet hours read as calm
+		_time_label.theme_type_variation = &"MutedLabel"
 	else:
-		_time_label.modulate = Color.WHITE
+		_time_label.theme_type_variation = &""
 
 
-const ROW_COLOR := Color(0.2, 0.18, 0.26)
-const ROW_DONE_COLOR := Color(0.52, 0.5, 0.6)       ## ticked off
-const ROW_HERE_COLOR := Color(0.15, 0.4, 0.3)       ## can be done in this room
+func _show_meter(bar: ProgressBar, meter_name: String, current: int, max_value: int) -> void:
+	bar.max_value = maxi(max_value, 1)
+	var old: Tween = _meter_tweens.get(bar)
+	if old:
+		old.kill()
+	var tween := create_tween()
+	tween.tween_property(bar, "value", float(current), METER_FILL_SECONDS)
+	_meter_tweens[bar] = tween
+	bar.tooltip_text = "%s %d / %d" % [meter_name, current, max_value]
 
 
-## The header shows Mom's mood (brick red when she's upset); each box below
-## holds one chore, then one quest. Overflow folds into the last box.
-func _refresh_house() -> void:
-	var left := ChoreSystem.remaining().size()
-	var total := ChoreSystem.todays_list().size()
-	_chore_title.text = "Today  ·  Mom: %s" % Mom.tier_label()
-	_chore_title.tooltip_text = "Chores %d/%d" % [total - left, total]
-	_chore_title.add_theme_color_override("font_color",
-			Color(1.0, 0.55, 0.5) if Mom.mood() < 45 else Color(0.937, 0.945, 0.922))
-
-	var here: Array = ChoreSystem.available_in_room(_current_room) if _current_room != &"" else []
-	var entries: Array[Array] = []        ## [text, color]
-	for chore in ChoreSystem.todays_list():
-		var done := ChoreSystem.is_done(chore)
-		var color := ROW_DONE_COLOR if done else (ROW_HERE_COLOR if chore in here else ROW_COLOR)
-		entries.append(["%s %s" % ["[x]" if done else "[ ]", chore.display_name], color])
-	for line in _quest_lines():
-		entries.append([line, ROW_COLOR])
-	if entries.is_empty():
-		entries.append(["Nothing on the list today.", ROW_DONE_COLOR])
-
-	if entries.size() > _chore_rows.size():
-		var hidden := entries.slice(_chore_rows.size() - 1)
-		entries.resize(_chore_rows.size() - 1)
-		entries.append(["+%d more" % hidden.size(), ROW_COLOR,
-				"\n".join(hidden.map(func(e): return e[0]))])
-
-	for i in _chore_rows.size():
-		var row: Label = _chore_rows[i]
-		var entry: Array = entries[i] if i < entries.size() else ["", ROW_COLOR]
-		row.text = entry[0]
-		row.tooltip_text = entry[2] if entry.size() > 2 else entry[0]
-		row.add_theme_color_override("font_color", entry[1])
+func _on_money_changed(amount: int) -> void:
+	_money_label.text = "$%d" % amount
 
 
-## Active quests with what to do next, then who has something new to hand out.
-func _quest_lines() -> Array[String]:
-	var lines: Array[String] = []
-	for quest in QuestSystem.active():
-		lines.append("> %s: %s" % [quest.display_name, quest.goal_text()])
-	for giver in QuestSystem.givers_with_offers():
-		lines.append("! Talk to %s" % Data.NPC_NAMES.get(giver, String(giver)))
-	return lines
-
-
-## Dialogue in the big box on the left; who's talking in the portrait box and
-## name strip on the right (ui/sprites/npc_dialogue.png).
+## Dialogue in the speech box along the bottom: portrait and name on the
+## left, the line on the right.
 func _on_npc_said(speaker: String, text: String, portrait: Texture2D) -> void:
 	_speech_label.text = text
 	_speech_name.text = speaker
 	_speech_portrait.texture = portrait
 	_speech.visible = true
 	_refresh_hotbar()
+	_refresh_prompt()
 	_speech_id += 1
 	var id := _speech_id
 	await get_tree().create_timer(SPEECH_SECONDS).timeout
 	if id == _speech_id:
 		_speech.visible = false
 		_refresh_hotbar()
+		_refresh_prompt()
 
 
 ## Everything that isn't an NPC talking - your own thoughts, what just
-## happened - in the dark panel above the prompt (ui/sprites/panel_container_dark.png).
+## happened - in a small panel above the prompt.
 func _on_notice(text: String) -> void:
 	_notice_label.text = text
 	_notice.visible = true
@@ -280,36 +238,13 @@ func _refresh_hotbar() -> void:
 	$Hotbar.visible = not _backpack_open and not _speech.visible
 
 
-func _on_room_entered(room_id: StringName) -> void:
-	_current_room = room_id
-	_refresh_house()
-
-
-func _on_gas_changed(current: int, max_value: int) -> void:
-	_gas_bar.max_value = maxi(max_value, 1)
-	# Fill whole notches only (any gas left shows at least one), and slide the
-	# green in/out rather than jumping.
-	var notch := _gas_bar.max_value / GAS_NOTCHES
-	var target := ceilf(current / notch) * notch
-	if _gas_tween:
-		_gas_tween.kill()
-	_gas_tween = create_tween()
-	_gas_tween.tween_property(_gas_bar, "value", target, GAS_FILL_SECONDS)
-	_gas_bar.tooltip_text = "Gas %d / %d" % [current, max_value]
-
-
-func _on_money_changed(amount: int) -> void:
-	# Right-aligned, one digit per slot; unused slots on the left stay blank.
-	var text := str(clampi(amount, 0, int(pow(10, _money_digits.size())) - 1))
-	text = text.lpad(_money_digits.size())
-	for i in _money_digits.size():
-		_money_digits[i].text = text[i].strip_edges()
-
-
+## The "E: do this" line above the hotbar. It stays hidden while anyone is
+## talking, so it never sits on top of dialogue.
 func _on_interaction_prompt(text: String) -> void:
-	if text == "":
-		_prompt.text = ""
-		_prompt.visible = false
-	else:
-		_prompt.text = "[E]  %s" % text
-		_prompt.visible = true
+	_prompt_text = text
+	_refresh_prompt()
+
+
+func _refresh_prompt() -> void:
+	_prompt.text = "E: %s" % _prompt_text if _prompt_text != "" else ""
+	_prompt.visible = _prompt_text != "" and not _dialogue_open and not _speech.visible

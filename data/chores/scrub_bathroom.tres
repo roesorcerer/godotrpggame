@@ -9,6 +9,6 @@ display_name = "Scrub the bathroom"
 flavor = "The tub ring has layers, like a canyon wall."
 room = &"bathroom"
 weekdays = Array[int]([5])
-gas_cost = 9
+body_cost = 4
 minutes = 45
 mood = 4

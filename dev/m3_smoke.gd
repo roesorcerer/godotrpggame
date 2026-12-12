@@ -45,11 +45,12 @@ func _run() -> void:
 	GameClock.day = 9
 	GameClock.minutes = 300
 	GameState.money = 137
-	GameState.gas = 42
-	GameState.gas_max = 90
+	GameState.spirit = 42
+	GameState.body_max = 84
+	GameState.body = 33
 	GameState.set_flag(&"met_hal")
 	GameState.props[&"fireplace_living_room"] = Fireplace.State.LIT
-	GameState.npcs[&"oscar"] = {"level": 2, "met": true}
+	GameState.npcs[&"bruce"] = {"level": 2, "met": true}
 	GameState.doris["mood"] = 33
 	GameState.quests[&"go_to_town"] = "active"
 	GameState.chores_done = ["dishes"]
@@ -71,10 +72,14 @@ func _run() -> void:
 
 	_check(GameClock.day == 9 and GameClock.minutes == 300, "clock survives")
 	_check(GameState.money == 137, "money survives")
-	_check(GameState.gas == 42 and GameState.gas_max == 90, "gas survives")
+	_check(GameState.spirit == 42, "Spirit survives")
+	_check(GameState.body == 33 and GameState.body_max == 84, "Body and its cap survive")
+	GameState.from_dict({"gas": 55, "gas_max": 110})
+	_check(GameState.body == 55 and GameState.body_max == 100, "an old save's Gas becomes Body, capped at 100")
+	GameState.from_dict(data)
 	_check(GameState.has_flag(&"met_hal"), "flags survive (StringName keys intact)")
 	_check(GameState.props.get(&"fireplace_living_room") == Fireplace.State.LIT, "props survive")
-	_check(GameState.npcs.get(&"oscar", {}).get("level") == 2, "npc friendship survives")
+	_check(GameState.npcs.get(&"bruce", {}).get("level") == 2, "npc friendship survives")
 	_check(Mom.mood() == 33, "Mom's mood survives")
 	_check(GameState.quests.get(&"go_to_town") == "active", "quests survive")
 	_check(GameState.chores_done.has("dishes"), "today's chores survive")

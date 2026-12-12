@@ -9,6 +9,6 @@ display_name = "Sweep the halls"
 flavor = "Mud from the yard, all the way from the door to the stairs."
 room = &"halls"
 weekdays = Array[int]([1, 4])
-gas_cost = 6
+body_cost = 4
 minutes = 30
 mood = 3

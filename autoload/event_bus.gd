@@ -13,7 +13,9 @@ signal time_advanced(minutes: int)                 # minutes just spent by GameC
 signal anchor_reached(anchor: StringName)         # a fixed beat of the day: &"dinner" 18:00, &"night" 21:00
 
 # --- player resources ------------------------------------------------------
-signal gas_changed(current: int, max_value: int)
+signal spirit_changed(current: int, max_value: int)
+signal body_changed(current: int, max_value: int)   # max_value = today's cap, set by last night's sleep
+signal meter_emptied(meter: StringName)             # &"spirit" or &"body" hit 0: the walk home (GDD 5.2.2, M6)
 signal money_changed(amount: int)
 
 # --- house / chores (M2) ---------------------------------------------------
@@ -41,6 +43,7 @@ signal inventory_changed()                      # any slot changed
 signal hotbar_selected(index: int)
 signal item_added(item_id: StringName, count: int)
 signal stats_changed()                          # a player stat moved (unused until A-11)
+signal jar_changed()                            # money went in, or Saturday's shopping happened
 signal fridge_changed()                         # something went in or out of the fridge
 signal flag_set(flag: StringName)
 signal campaign_changed()
@@ -49,3 +52,4 @@ signal campaign_changed()
 signal interaction_prompt(text: String)      # "" clears the prompt
 signal dialogue_started()
 signal dialogue_finished()
+signal dialogue_response_chosen(tags: PackedStringArray)   # the player picked an answer; tags like "voice=heart"

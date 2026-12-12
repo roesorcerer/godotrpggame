@@ -97,7 +97,7 @@ func _show(recipe: RecipeData) -> void:
 	var dish := Cooking.result_of(recipe)
 	_instructions.text = recipe.instructions
 	if dish != null and dish.is_edible():
-		_instructions.text += "\n\nMakes %s  (+%d Gas)" % [dish.display_name.to_lower(), dish.gas]
+		_instructions.text += "\n\nMakes %s  (+%d Body)" % [dish.display_name.to_lower(), dish.body]
 	_cook_button.disabled = not short.is_empty()
 	_cook_button.text = "Cook" if short.is_empty() else "Missing ingredients"
 

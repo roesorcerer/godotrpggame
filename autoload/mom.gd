@@ -16,11 +16,15 @@ const TIERS := [
 	{"min": 0,  "id": &"mean",  "label": "Mean"},
 ]
 
-## At or above this she makes breakfast, which lifts tomorrow's Gas.
+## At or above this she makes breakfast. Nothing reads it yet: breakfast is
+## an ordinary meal now (Body +15, GDD 5.17), not a bonus to the cap.
 const BREAKFAST_MOOD := 65
 
 ## On a good day she's asleep on the couch from this hour on.
 const SLEEP_HOUR := 22
+
+## Missing her 6 PM dinner (GDD 5.17).
+const SKIPPED_DINNER_MOOD := -2
 
 ## On a bad day (she can't care, see can_care()) she's out of it from this
 ## hour on: asleep on the couch until BAD_DAY_BED_HOUR, then in bed upstairs.
@@ -110,8 +114,8 @@ func _on_anchor_reached(anchor: StringName) -> void:
 
 ## 6 PM: Mom puts dinner on. Miss it (not in the house) and you have to feed
 ## yourself: her plate at the table is gone (SeatActivity.family_dinner) and
-## skipped_family_dinner stays set all day, even if you cook. Tonight's sleep
-## is worse for it (GameState.begin_new_day).
+## skipped_family_dinner stays set all day, even if you cook. It costs her
+## mood (SKIPPED_DINNER_MOOD).
 ## TODO(A-19): dinner needles - 70% chance; missing dinner should make
 ## them worse (more guilt).
 ## On a bad day there's no dinner to miss: no plate, and no penalty for it.
@@ -122,6 +126,7 @@ func _serve_dinner() -> void:
 	EventBus.notice.emit("Dinner. Mom sets your plate next to hers.")
 	if not _player_in_house():
 		GameState.skipped_family_dinner = true
+		change(SKIPPED_DINNER_MOOD)
 
 
 ## Every floor of the house, by scene file name (ranch_interior.tscn ->

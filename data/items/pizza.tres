@@ -11,5 +11,5 @@ description = "A whole frozen pizza, baked. Too hot to eat yet. Placeholder icon
 icon = ExtResource("2_icon")
 category = 5
 max_stack = 10
-gas = 35
+body = 20
 eat_line = "Too hot. You burn the roof of your mouth and keep eating."

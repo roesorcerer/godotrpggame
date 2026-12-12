@@ -11,5 +11,5 @@ description = "Individually wrapped slices. Placeholder icon."
 icon = ExtResource("2_icon")
 category = 5
 max_stack = 20
-gas = 3
+body = 3
 eat_line = "A slice of cheese, peeled off the plastic."

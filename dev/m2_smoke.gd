@@ -62,14 +62,14 @@ func _run() -> void:
 	_check(ChoreSystem.is_scheduled_today(gated), "setting the flag puts it on")
 	GameState.flags.erase(&"__smoke_gate")
 
-	# --- doing a chore: Gas, clock, mood, log, signal ---
-	GameState.gas = 100
+	# --- doing a chore: Body, clock, mood, log, signal ---
+	GameState.body = GameState.body_max
 	GameState.doris["mood"] = 50
 	GameClock.minutes = 60 * 4                             # 11:00 AM
 	var mins_before := GameClock.minutes
 	_check(ChoreSystem.is_needed(dishes), "dishes is needed this morning")
 	_check(ChoreSystem.perform(dishes), "dishes performed")
-	_check(GameState.gas == 100 - dishes.gas_cost, "gas spent, got %d" % GameState.gas)
+	_check(GameState.body == GameState.body_max - dishes.body_cost, "Body spent, got %d" % GameState.body)
 	_check(GameClock.minutes == mins_before + dishes.minutes, "clock advanced by the chore")
 	_check(Mom.mood() == 50 + dishes.mood, "Mom's mood rose by %d, got %d" % [dishes.mood, Mom.mood()])
 	_check(_chores_completed.has(&"dishes"), "chore_completed fired")
@@ -81,9 +81,9 @@ func _run() -> void:
 
 	# --- too tired to work ---
 	var other: ChoreData = ChoreSystem.remaining().front() if not ChoreSystem.remaining().is_empty() else null
-	if other != null and other.gas_cost > 0:
-		GameState.gas = other.gas_cost - 1
-		_check(ChoreSystem.blocked_reason(other) == "Too tired", "low gas blocks a chore")
+	if other != null:
+		GameState.body = 0
+		_check(ChoreSystem.blocked_reason(other) == "Too tired", "an empty Body blocks a chore")
 		_check(not ChoreSystem.perform(other), "a blocked chore does nothing")
 		_check(not ChoreSystem.is_done(other), "and isn't marked done")
 

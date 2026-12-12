@@ -9,6 +9,6 @@ display_name = "Wipe the counters"
 flavor = "Crumbs, a ring from the coffee pot, something sticky that was probably syrup."
 room = &"kitchen"
 weekdays = Array[int]([2, 6])
-gas_cost = 5
+body_cost = 4
 minutes = 20
 mood = 2

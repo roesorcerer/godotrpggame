@@ -11,5 +11,5 @@ description = "Hot enough now to be safe. Probably. Placeholder icon."
 icon = ExtResource("2_icon")
 category = 5
 max_stack = 10
-gas = 20
+body = 15
 eat_line = "You eat standing at the stove. Nobody else is hungry."

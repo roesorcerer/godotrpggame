@@ -1,43 +1,13 @@
 [gd_scene format=3 uid="uid://dlan342yjghjq"]
 
+[ext_resource type="Texture2D" uid="uid://dk4vuql8bv3uj" path="res://ui/sprites/backpack_menu.png" id="12_bpart"]
 [ext_resource type="Script" uid="uid://ckse6gwslk7b4" path="res://ui/hud/hud.gd" id="1_hud"]
 [ext_resource type="Theme" uid="uid://stn8yib4st57" path="res://ui/theme/ui_theme.tres" id="2_hqnrr"]
-[ext_resource type="FontFile" uid="uid://b7yblmi0oudoe" path="res://ui/fonts/internet_friends.ttf" id="3_8qguk"]
-[ext_resource type="FontFile" uid="uid://b4tovr8x6r1cs" path="res://ui/fonts/snowball.ttf" id="4_136eg"]
-[ext_resource type="Texture2D" uid="uid://5orpeo8l37pq" path="res://ui/sprites/modern_ui_style_2.png" id="7_uisheet"]
-[ext_resource type="Texture2D" uid="uid://c4eco7bdi0l0o" path="res://ui/sprites/top_right_ui_outline.png" id="8_clockart"]
-[ext_resource type="Script" uid="uid://buodvbw1w7qgv" path="res://ui/hud/daylight_dial.gd" id="9_dial"]
 [ext_resource type="Script" uid="uid://g3pt1eiy4iq6" path="res://ui/inventory/hotbar.gd" id="10_hotbar"]
 [ext_resource type="Script" uid="uid://cl4pyfklie0lf" path="res://ui/inventory/backpack.gd" id="11_backpack"]
-[ext_resource type="Texture2D" uid="uid://dk4vuql8bv3uj" path="res://ui/sprites/backpack_menu.png" id="12_bpart"]
 [ext_resource type="Script" uid="uid://b005rfwwgtump" path="res://ui/inventory/trash_slot.gd" id="13_trash"]
-[ext_resource type="Texture2D" uid="uid://c7gpawian2d4v" path="res://ui/sprites/quickbar_items.png" id="14_quickbar"]
-[ext_resource type="Texture2D" uid="uid://cb8hbb1hwd7m7" path="res://ui/sprites/quest_list.png" id="15_questlist"]
-[ext_resource type="Texture2D" uid="uid://bnxv8rj1ndluu" path="res://ui/sprites/npc_dialogue.png" id="16_dialogue"]
-[ext_resource type="Texture2D" path="res://ui/sprites/progress_notches_empty_vertical.png" id="17_barempty_v"]
-[ext_resource type="Texture2D" path="res://ui/sprites/progress_notches_full_vertical.png" id="18_barfull_v"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_clockart"]
-atlas = ExtResource("8_clockart")
-region = Rect2(24, 20, 97, 92)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_star"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_questlist"]
-atlas = ExtResource("15_questlist")
-region = Rect2(28, 11, 192, 253)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_icon_gas"]
-atlas = ExtResource("7_uisheet")
-region = Rect2(164, 162, 9, 13)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dialogue"]
-atlas = ExtResource("16_dialogue")
-region = Rect2(9, 42, 204, 74)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_quickbar"]
-atlas = ExtResource("14_quickbar")
-region = Rect2(9, 183, 329, 26)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_backpack"]
 atlas = ExtResource("12_bpart")
@@ -46,368 +16,119 @@ region = Rect2(68, 24, 288, 200)
 [node name="HUD" type="CanvasLayer" unique_id=1612071898]
 script = ExtResource("1_hud")
 
-[node name="ClockPanel" type="TextureRect" parent="." unique_id=862624554]
-texture_filter = 1
+[node name="Clock" type="PanelContainer" parent="." unique_id=862624554]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 88.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme = ExtResource("2_hqnrr")
+
+[node name="Rows" type="VBoxContainer" parent="Clock" unique_id=168373621]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DateLabel" type="Label" parent="Clock/Rows" unique_id=987265163]
+layout_mode = 2
+text = "Mon, Jun 11"
+
+[node name="TimeLabel" type="Label" parent="Clock/Rows" unique_id=200263448]
+layout_mode = 2
+text = "7:00 AM"
+
+[node name="MoneyLabel" type="Label" parent="Clock/Rows" unique_id=573859535]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "$0"
+
+[node name="MeterBox" type="PanelContainer" parent="." unique_id=734107744]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -103.0
-offset_top = 6.0
-offset_right = -6.0
-offset_bottom = 98.0
-grow_horizontal = 0
-scale = Vector2(2, 2)
-pivot_offset = Vector2(97, 0)
-mouse_filter = 2
-theme = ExtResource("2_hqnrr")
-texture = SubResource("AtlasTexture_clockart")
-
-[node name="DaylightDial" type="Control" parent="ClockPanel" unique_id=168373621]
-anchors_preset = 0
-offset_left = 5.0
-offset_top = 5.0
-offset_right = 29.0
-offset_bottom = 37.0
-mouse_filter = 2
-script = ExtResource("9_dial")
-
-[node name="DayLabel" type="Label" parent="ClockPanel" unique_id=987265163]
-layout_mode = 0
-offset_left = 40.0
-offset_top = 11.0
-offset_right = 84.0
-offset_bottom = 20.0
-theme_override_colors/font_color = Color(0.16, 0.15, 0.24, 1)
-theme_override_fonts/font = ExtResource("3_8qguk")
-theme_override_font_sizes/font_size = 8
-text = "Mon. 1"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TimeLabel" type="Label" parent="ClockPanel" unique_id=200263448]
-layout_mode = 0
-offset_left = 40.0
-offset_top = 34.0
-offset_right = 84.0
-offset_bottom = 43.0
-theme_override_colors/font_color = Color(0.22111061, 0.03485279, 0.05621494, 1)
-theme_override_fonts/font = ExtResource("4_136eg")
-theme_override_font_sizes/font_size = 8
-text = "6:00 AM"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="MoneyDigits" type="Control" parent="ClockPanel" unique_id=573859535]
-anchors_preset = 0
-offset_left = 33.0
-offset_top = 62.0
-offset_right = 87.0
-offset_bottom = 74.0
-mouse_filter = 2
-
-[node name="Digit0" type="Label" parent="ClockPanel/MoneyDigits" unique_id=1986313338]
-layout_mode = 0
-offset_left = -1.0
-offset_right = 6.0
-offset_bottom = 12.0
-theme_override_colors/font_color = Color(0.5, 0.12, 0.08, 1)
-theme_override_fonts/font = ExtResource("4_136eg")
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Digit1" type="Label" parent="ClockPanel/MoneyDigits" unique_id=1294617992]
-layout_mode = 0
-offset_left = 6.0
-offset_right = 13.0
-offset_bottom = 12.0
-theme_override_colors/font_color = Color(0.5, 0.12, 0.08, 1)
-theme_override_fonts/font = ExtResource("4_136eg")
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Digit2" type="Label" parent="ClockPanel/MoneyDigits" unique_id=1548489170]
-layout_mode = 0
-offset_left = 13.0
-offset_right = 20.0
-offset_bottom = 12.0
-theme_override_colors/font_color = Color(0.5, 0.12, 0.08, 1)
-theme_override_fonts/font = ExtResource("4_136eg")
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Digit3" type="Label" parent="ClockPanel/MoneyDigits" unique_id=1066033741]
-layout_mode = 0
-offset_left = 20.0
-offset_right = 27.0
-offset_bottom = 12.0
-theme_override_colors/font_color = Color(0.5, 0.12, 0.08, 1)
-theme_override_fonts/font = ExtResource("4_136eg")
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Digit4" type="Label" parent="ClockPanel/MoneyDigits" unique_id=737757115]
-layout_mode = 0
-offset_left = 27.0
-offset_right = 34.0
-offset_bottom = 12.0
-theme_override_colors/font_color = Color(0.5, 0.12, 0.08, 1)
-theme_override_fonts/font = ExtResource("4_136eg")
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Digit5" type="Label" parent="ClockPanel/MoneyDigits" unique_id=1598858207]
-layout_mode = 0
-offset_left = 34.0
-offset_right = 41.0
-offset_bottom = 12.0
-theme_override_colors/font_color = Color(0.5, 0.12, 0.08, 1)
-theme_override_fonts/font = ExtResource("4_136eg")
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Digit6" type="Label" parent="ClockPanel/MoneyDigits" unique_id=749681055]
-layout_mode = 0
-offset_left = 41.0
-offset_right = 48.0
-offset_bottom = 12.0
-theme_override_colors/font_color = Color(0.5, 0.12, 0.08, 1)
-theme_override_fonts/font = ExtResource("4_136eg")
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Digit7" type="Label" parent="ClockPanel/MoneyDigits" unique_id=714791262]
-layout_mode = 0
-offset_left = 48.0
-offset_right = 55.0
-offset_bottom = 12.0
-theme_override_colors/font_color = Color(0.5, 0.12, 0.08, 1)
-theme_override_fonts/font = ExtResource("4_136eg")
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="StarButton" type="Button" parent="ClockPanel" unique_id=616763513]
-layout_mode = 0
-offset_left = 70.0
-offset_top = 76.0
-offset_right = 86.0
-offset_bottom = 91.0
-tooltip_text = "Today's chores"
-focus_mode = 0
-mouse_default_cursor_shape = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_star")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_star")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_star")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_star")
-toggle_mode = true
-flat = true
-
-[node name="ChoreList" type="TextureRect" parent="." unique_id=1061283998]
-visible = false
-texture_filter = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -198.0
-offset_top = 196.0
-offset_right = -6.0
-offset_bottom = 449.0
-grow_horizontal = 0
-theme = ExtResource("2_hqnrr")
-texture = SubResource("AtlasTexture_questlist")
-
-[node name="Title" type="Label" parent="ChoreList" unique_id=24048066]
-layout_mode = 0
-offset_left = 17.0
-offset_top = 17.0
-offset_right = 176.0
+offset_left = -104.0
+offset_top = 4.0
+offset_right = -4.0
 offset_bottom = 38.0
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.937255, 0.945098, 0.921569, 1)
-theme_override_fonts/font = ExtResource("3_8qguk")
-theme_override_font_sizes/font_size = 16
-text = "Today"
-horizontal_alignment = 1
-vertical_alignment = 1
-text_overrun_behavior = 3
-
-[node name="Rows" type="Control" parent="ChoreList" unique_id=1608730648]
-anchors_preset = 0
-mouse_filter = 2
-
-[node name="Row0" type="Label" parent="ChoreList/Rows" unique_id=430553093]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 47.0
-offset_right = 174.0
-offset_bottom = 71.0
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.2, 0.18, 0.26, 1)
-theme_override_font_sizes/font_size = 13
-vertical_alignment = 1
-text_overrun_behavior = 3
-
-[node name="Row1" type="Label" parent="ChoreList/Rows" unique_id=430553094]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 77.0
-offset_right = 174.0
-offset_bottom = 101.0
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.2, 0.18, 0.26, 1)
-theme_override_font_sizes/font_size = 13
-vertical_alignment = 1
-text_overrun_behavior = 3
-
-[node name="Row2" type="Label" parent="ChoreList/Rows" unique_id=430553095]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 108.0
-offset_right = 174.0
-offset_bottom = 132.0
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.2, 0.18, 0.26, 1)
-theme_override_font_sizes/font_size = 13
-vertical_alignment = 1
-text_overrun_behavior = 3
-
-[node name="Row3" type="Label" parent="ChoreList/Rows" unique_id=430553096]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 142.0
-offset_right = 174.0
-offset_bottom = 166.0
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.2, 0.18, 0.26, 1)
-theme_override_font_sizes/font_size = 13
-vertical_alignment = 1
-text_overrun_behavior = 3
-
-[node name="Row4" type="Label" parent="ChoreList/Rows" unique_id=430553097]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 173.0
-offset_right = 174.0
-offset_bottom = 197.0
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.2, 0.18, 0.26, 1)
-theme_override_font_sizes/font_size = 13
-vertical_alignment = 1
-text_overrun_behavior = 3
-
-[node name="Row5" type="Label" parent="ChoreList/Rows" unique_id=430553098]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 205.0
-offset_right = 174.0
-offset_bottom = 229.0
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.2, 0.18, 0.26, 1)
-theme_override_font_sizes/font_size = 13
-vertical_alignment = 1
-text_overrun_behavior = 3
-
-[node name="GasBox" type="PanelContainer" parent="." unique_id=734107744]
-texture_filter = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -38.0
-offset_top = -77.0
-offset_right = -6.0
-offset_bottom = -6.0
 grow_horizontal = 0
-grow_vertical = 0
-scale = Vector2(2, 2)
-pivot_offset = Vector2(32, 71)
 theme = ExtResource("2_hqnrr")
-theme_type_variation = &"HudBox"
 
-[node name="Row" type="VBoxContainer" parent="GasBox" unique_id=1579738962]
+[node name="Rows" type="GridContainer" parent="MeterBox" unique_id=1579738962]
 layout_mode = 2
-alignment = 1
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 2
+columns = 2
 
-[node name="Icon" type="TextureRect" parent="GasBox/Row" unique_id=1068605076]
+[node name="SpiritLabel" type="Label" parent="MeterBox/Rows" unique_id=1904417263]
 layout_mode = 2
+text = "Spirit"
+
+[node name="SpiritBar" type="ProgressBar" parent="MeterBox/Rows" unique_id=1033777175]
+custom_minimum_size = Vector2(52, 8)
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 4
-size_flags_horizontal = 4
-texture = SubResource("AtlasTexture_icon_gas")
+theme_type_variation = &"SpiritBar"
+value = 70.0
+show_percentage = false
 
-[node name="GasBar" type="TextureProgressBar" parent="GasBox/Row" unique_id=1033777175]
-custom_minimum_size = Vector2(24, 48)
+[node name="BodyLabel" type="Label" parent="MeterBox/Rows" unique_id=1630054891]
 layout_mode = 2
-size_flags_horizontal = 4
+text = "Body"
+
+[node name="BodyBar" type="ProgressBar" parent="MeterBox/Rows" unique_id=1475592064]
+custom_minimum_size = Vector2(52, 8)
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 4
 value = 100.0
-fill_mode = 3
-nine_patch_stretch = true
-texture_under = ExtResource("17_barempty_v")
-texture_progress = ExtResource("18_barfull_v")
+show_percentage = false
 
-[node name="Speech" type="TextureRect" parent="." unique_id=571250956]
-texture_filter = 1
+[node name="Speech" type="PanelContainer" parent="." unique_id=571250956]
+visible = false
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -96.0
-offset_top = -88.0
-offset_right = 108.0
-offset_bottom = -14.0
+offset_left = -180.0
+offset_top = -62.0
+offset_right = 180.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 0
-scale = Vector2(2, 2)
-pivot_offset = Vector2(102, 74)
 mouse_filter = 2
 theme = ExtResource("2_hqnrr")
-texture = SubResource("AtlasTexture_dialogue")
 
-[node name="Text" type="Label" parent="Speech" unique_id=138033702]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 11.0
-offset_right = 120.0
-offset_bottom = 62.0
-theme_override_colors/font_color = Color(0.16, 0.15, 0.24, 1)
-theme_override_font_sizes/font_size = 8
-text = "..."
-autowrap_mode = 3
-clip_text = true
-text_overrun_behavior = 3
+[node name="Row" type="HBoxContainer" parent="Speech" unique_id=1203984410]
+layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="Portrait" type="TextureRect" parent="Speech" unique_id=138033703]
-layout_mode = 0
-offset_left = 152.0
-offset_top = 22.0
-offset_right = 180.0
-offset_bottom = 47.0
+[node name="Who" type="VBoxContainer" parent="Speech/Row" unique_id=1719342087]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="Speech/Row/Who" unique_id=138033703]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Name" type="Label" parent="Speech" unique_id=138033704]
-layout_mode = 0
-offset_left = 142.0
-offset_top = 57.0
-offset_right = 192.0
-offset_bottom = 67.0
-theme_override_colors/font_color = Color(0.16, 0.15, 0.24, 1)
-theme_override_fonts/font = ExtResource("3_8qguk")
-theme_override_font_sizes/font_size = 8
+[node name="Name" type="Label" parent="Speech/Row/Who" unique_id=138033704]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "Mom"
 horizontal_alignment = 1
-vertical_alignment = 1
 text_overrun_behavior = 3
+
+[node name="Text" type="Label" parent="Speech/Row" unique_id=138033702]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "..."
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Notice" type="PanelContainer" parent="." unique_id=1873301455]
 visible = false
@@ -416,40 +137,35 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -130.0
-offset_top = -96.0
-offset_right = 130.0
-offset_bottom = -90.0
+offset_left = -150.0
+offset_top = -76.0
+offset_right = 150.0
+offset_bottom = -54.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 theme = ExtResource("2_hqnrr")
-theme_type_variation = &"DarkPanel"
 
 [node name="Text" type="Label" parent="Notice" unique_id=1873301456]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.937255, 0.945098, 0.921569, 1)
-theme_override_font_sizes/font_size = 9
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Hotbar" type="TextureRect" parent="." unique_id=1425222036]
-texture_filter = 1
+[node name="Hotbar" type="HBoxContainer" parent="." unique_id=1425222036]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -165.0
-offset_top = -32.0
-offset_right = 164.0
-offset_bottom = -6.0
+offset_left = -47.0
+offset_top = -26.0
+offset_right = 47.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 0
-scale = Vector2(2, 2)
-pivot_offset = Vector2(165, 26)
 theme = ExtResource("2_hqnrr")
-texture = SubResource("AtlasTexture_quickbar")
+theme_override_constants/separation = 2
+alignment = 1
 script = ExtResource("10_hotbar")
 
 [node name="Backpack" type="TextureRect" parent="." unique_id=1933223765]
@@ -466,8 +182,6 @@ offset_right = 144.0
 offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(2, 2)
-pivot_offset = Vector2(144, 100)
 theme = ExtResource("2_hqnrr")
 texture = SubResource("AtlasTexture_backpack")
 script = ExtResource("11_backpack")
@@ -616,9 +330,6 @@ offset_left = 43.0
 offset_top = 176.0
 offset_right = 97.0
 offset_bottom = 188.0
-theme_override_colors/font_color = Color(0.5, 0.12, 0.08, 1)
-theme_override_fonts/font = ExtResource("4_136eg")
-theme_override_font_sizes/font_size = 8
 text = "$0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -629,9 +340,6 @@ offset_left = 148.0
 offset_top = 144.0
 offset_right = 224.0
 offset_bottom = 178.0
-theme_override_colors/font_color = Color(0.2, 0.18, 0.26, 1)
-theme_override_constants/line_spacing = -4
-theme_override_font_sizes/font_size = 7
 autowrap_mode = 3
 clip_text = true
 text_overrun_behavior = 3
@@ -642,17 +350,14 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -90.0
-offset_top = -84.0
-offset_right = 90.0
-offset_bottom = -66.0
+offset_left = -120.0
+offset_top = -46.0
+offset_right = 120.0
+offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.937255, 0.945098, 0.921569, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.784314)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/font_size = 10
+theme = ExtResource("2_hqnrr")
+theme_type_variation = &"WorldLabel"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -662,41 +367,39 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -92.0
-offset_right = 150.0
-offset_bottom = 92.0
+offset_left = -130.0
+offset_top = -80.0
+offset_right = 130.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("2_hqnrr")
-theme_type_variation = &"DarkPanel"
 
 [node name="Margin" type="MarginContainer" parent="Summary" unique_id=452453247]
 layout_mode = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
 
 [node name="Rows" type="VBoxContainer" parent="Summary/Margin" unique_id=1669296103]
 layout_mode = 2
-theme_override_constants/separation = 5
+theme_override_constants/separation = 4
 
 [node name="Title" type="Label" parent="Summary/Margin/Rows" unique_id=1356328926]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.937255, 0.945098, 0.921569, 1)
-theme_override_font_sizes/font_size = 13
-text = "Day 1"
+theme_type_variation = &"TitleLabel"
+text = "Mon, Jun 11"
 
 [node name="Body" type="Label" parent="Summary/Margin/Rows" unique_id=1757805668]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.752941, 0.776471, 0.729412, 1)
-theme_override_font_sizes/font_size = 9
+size_flags_vertical = 3
 autowrap_mode = 3
 
 [node name="Dismiss" type="Label" parent="Summary/Margin/Rows" unique_id=160803745]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.501961, 0.529412, 0.470588, 1)
-theme_override_font_sizes/font_size = 8
-text = "[E] Go to sleep"
+theme_type_variation = &"MutedLabel"
+text = "E: go to sleep"
 horizontal_alignment = 2
 
 [node name="Fade" type="ColorRect" parent="." unique_id=44917853]

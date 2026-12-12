@@ -11,5 +11,5 @@ description = "Still in the pot. Saves a dish. Placeholder icon."
 icon = ExtResource("2_icon")
 category = 5
 max_stack = 10
-gas = 30
+body = 15
 eat_line = "You eat it out of the pot. Saves a dish."

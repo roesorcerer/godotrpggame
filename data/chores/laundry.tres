@@ -9,6 +9,6 @@ display_name = "Put a wash on"
 flavor = "Somebody has to, and it is going to be you."
 room = &"bathroom"
 weekdays = Array[int]([0, 3])
-gas_cost = 7
+body_cost = 4
 minutes = 45
 mood = 3

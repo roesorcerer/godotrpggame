@@ -9,6 +9,6 @@ display_name = "Vacuum the living room"
 flavor = "Around the recliner. Always around the recliner."
 room = &"living_room"
 weekdays = Array[int]([2, 5])
-gas_cost = 7
+body_cost = 4
 minutes = 45
 mood = 3

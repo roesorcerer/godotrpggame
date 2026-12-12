@@ -86,11 +86,11 @@ func options(by: Node2D) -> Array:
 					"action": _apply.bind(activity, by)})
 
 	if allows_eating:
-		var hungry := GameState.gas < GameState.gas_max
+		var hungry := GameState.body < GameState.body_max
 		for item in _foods_in_backpack():
 			list.append({
 				"text": "Eat %s" % item.display_name.to_lower(),
-				"hint": ("+%d Gas, %d min" % [item.gas, EAT_MINUTES]) if hungry else "You're not hungry.",
+				"hint": ("+%d Body, %d min" % [item.body, EAT_MINUTES]) if hungry else "You're not hungry.",
 				"disabled": not hungry,
 				"action": _eat.bind(item),
 			})
@@ -109,7 +109,7 @@ func open_menu(by: Node2D) -> void:
 
 ## Plain "Sit" is what "Just sit" already does; only list activities with an effect.
 func _does_something(activity: SeatActivity) -> bool:
-	return activity.id != &"" or activity.restore_gas > 0 or activity.minutes > 0
+	return activity.id != &"" or activity.restore_body > 0 or activity.restore_spirit > 0 or activity.minutes > 0
 
 
 ## Edible things in the backpack, one entry each, alphabetical.
@@ -128,13 +128,13 @@ func _eat(item: ItemData) -> void:
 		GameClock.advance(EAT_MINUTES)
 
 
-## Do what the activity does: take its pose, restore Gas, mark it done for
+## Do what the activity does: take its pose, restore Body or Spirit, mark it done for
 ## the day, say its line, and pass the time.
 func _apply(activity: SeatActivity, by: Node2D = null) -> void:
 	if by != null and by.has_method("play_seated"):
 		by.play_seated(seated_animation(by, activity.animation))
-	if activity.restore_gas > 0:
-		GameState.restore_gas(activity.restore_gas)
+	GameState.change_body(activity.restore_body)
+	GameState.change_spirit(activity.restore_spirit)
 	if activity.id != &"":
 		GameState.meals_today.append(String(activity.id))
 	if activity.line != "":

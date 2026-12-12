@@ -4,14 +4,21 @@ extends Node
 ## Scenes READ from this on _ready; they never store gameplay state themselves.
 ## One dictionary in, one dictionary out - that is the whole save format (M3).
 
-const GAS_BASE_MAX := 100
-const GAS_CAP_PASSED_OUT := 70         ## up past midnight
-const GAS_PENALTY_NO_FAMILY_DINNER := 20
-const GAS_BONUS_BREAKFAST := 10        ## Mom made breakfast (she's in a good mood)
+## Spirit (the inner life) and Body (sleep, food, growth): GDD 5.2.
+## Every number here is a starting value from GDD 5.17 - tune it there first.
+const METER_MAX := 100
+const SPIRIT_START := 70
+const LOW_METER := 25                  ## under this a meter is low (GDD 5.2)
+const LOW_BODY_SLOWDOWN := 1.5         ## physical work takes 50% longer on low Body
+const SLEEP_HOURS_NEEDED := 9          ## a teen needs about 9 hours
+const BODY_CAP_PER_HOUR_SHORT := 8     ## tomorrow's Body cap drops this much per hour short
+const SPIRIT_OVERNIGHT := 3            ## a night's sleep gives a little back
+const DAILY_STRAIN := [3, 4, 5, 6]     ## what the house takes from Spirit each day, weeks 1-4
 
 var money := 0
-var gas := GAS_BASE_MAX
-var gas_max := GAS_BASE_MAX
+var spirit := SPIRIT_START
+var body := METER_MAX
+var body_max := METER_MAX              ## today's Body cap, set by last night's sleep
 
 var flags := {}          ## StringName -> bool
 ## Per-object world state that isn't a yes/no flag, e.g. a fireplace's
@@ -53,25 +60,74 @@ var day_log: Array = []
 
 ## True once you missed Mom's 6 PM dinner call (Mom._serve_dinner). It stays
 ## true for the rest of the day even if you cook for yourself: missing the
-## family meal is what counts (Oscar's trust, Mom's mood, needles). Reset
+## family meal is what counts (Mom's mood, needles). Reset
 ## every morning.
 var skipped_family_dinner := false
+
+## The four voices' points: "sight"/"grit"/"heart"/"nerve" -> {raw, settled}.
+## The Voices autoload owns the rules.
+var voices := {}
+
+## Minutes spent just being a teen this summer (GDD 5.0: hobbies, Lilith,
+## bingo, the trampoline, sneaking out). Hidden; feeds the Self ending slide.
+var teen_time := 0
+
+## The jar on the fridge (the Jar autoload owns the rules): this week's
+## {paid, balance, settled_day}.
+var jar := {}
+
+## Drinking nights (the Drinking autoload owns the rules): pressure, tonight's
+## kind, streaks, promises, nights per week.
+var drinking := {}
+
+## Money hidden under the floorboard, and what getting caught has cost
+## (the Searches autoload owns the rules). punishment = {day, kind}.
+var stash := 0
+var times_caught := 0
+var punishment := {}
+
+## Needles drawn today (NeedleSystem caps them). Reset every morning.
+var needles_today := 0
+
+## Set by a story beat (BeatData.eating_out): the family eats somewhere else
+## tonight, so Mom doesn't serve dinner at home. Reset every morning.
+var eating_out := false
+
+## Set by a story beat (BeatData.day_off): no chores today. Reset every morning.
+var day_off := false
 
 
 ## --- resources -------------------------------------------------------------
 
-func spend_gas(amount: int) -> bool:
-	if amount <= 0:
-		return true
-	if gas < amount:
-		return false
-	gas -= amount
-	EventBus.gas_changed.emit(gas, gas_max)
-	return true
+## Positive restores, negative drains; clamped to 0..cap. Reaching 0 is
+## announced on EventBus.meter_emptied for whoever runs the walk home (M6).
+func change_spirit(delta: int) -> void:
+	if delta == 0:
+		return
+	var before := spirit
+	spirit = clampi(spirit + delta, 0, METER_MAX)
+	EventBus.spirit_changed.emit(spirit, METER_MAX)
+	if spirit == 0 and before > 0:
+		EventBus.meter_emptied.emit(&"spirit")
 
-func restore_gas(amount: int) -> void:
-	gas = mini(gas + amount, gas_max)
-	EventBus.gas_changed.emit(gas, gas_max)
+func change_body(delta: int) -> void:
+	if delta == 0:
+		return
+	var before := body
+	body = clampi(body + delta, 0, body_max)
+	EventBus.body_changed.emit(body, body_max)
+	if body == 0 and before > 0:
+		EventBus.meter_emptied.emit(&"body")
+
+func is_spirit_low() -> bool:
+	return spirit < LOW_METER
+
+func is_body_low() -> bool:
+	return body < LOW_METER
+
+## How long a physical action really takes: 50% longer on low Body (GDD 5.2).
+func physical_minutes(minutes: int) -> int:
+	return ceili(minutes * LOW_BODY_SLOWDOWN) if is_body_low() else minutes
 
 func add_money(amount: int) -> void:
 	money += amount
@@ -87,30 +143,28 @@ func has_flag(flag: StringName) -> bool:
 
 ## --- the overnight roll ----------------------------------------------------
 
-## Called by GameClock.end_day(). Works out tomorrow's Gas ceiling from how
-## last night actually went. See §06 of the design bible.
-func begin_new_day(slept_at_minutes: int, passed_out: bool) -> void:
-	var cap := GAS_BASE_MAX
+## Called by GameClock.end_day(), after the day number has moved on.
+## Sleep resets Body to a cap set by how long you slept (100, minus 8 for each
+## hour under 9), and the house takes its daily toll on Spirit (GDD 5.17).
+func begin_new_day(slept_at_minutes: int, _passed_out: bool) -> void:
+	var hours_slept := 24.0 - slept_at_minutes / 60.0      # bedtime -> 7 AM wake-up
+	var hours_short := maxi(0, ceili(SLEEP_HOURS_NEEDED - hours_slept))
+	body_max = METER_MAX - BODY_CAP_PER_HOUR_SHORT * hours_short
+	body = body_max
 
-	if passed_out or slept_at_minutes >= (GameClock.BEDTIME_HOUR - GameClock.START_HOUR) * 60:
-		cap = GAS_CAP_PASSED_OUT
-	if skipped_family_dinner:
-		cap -= GAS_PENALTY_NO_FAMILY_DINNER
-
-	# Mom makes breakfast when she's happy with you. It lifts the ceiling
-	# rather than topping you up, so it's worth something on a good day too.
-	if Mom.makes_breakfast():
-		cap += GAS_BONUS_BREAKFAST
-
-	gas_max = maxi(cap, 30)
-	gas = gas_max
+	var week := clampi(floori((GameClock.day - 2) / 7.0), 0, DAILY_STRAIN.size() - 1)   # the day that just ended
+	change_spirit(SPIRIT_OVERNIGHT - DAILY_STRAIN[week])
 
 	skipped_family_dinner = false
+	eating_out = false
+	day_off = false
+	needles_today = 0
 	day_log = []
 	chores_done = []
 	meals_today = []
 	doris["mood_at_dawn"] = Mom.mood()
-	EventBus.gas_changed.emit(gas, gas_max)
+	EventBus.spirit_changed.emit(spirit, METER_MAX)
+	EventBus.body_changed.emit(body, body_max)
 	EventBus.money_changed.emit(money)
 
 
@@ -118,12 +172,13 @@ func begin_new_day(slept_at_minutes: int, passed_out: bool) -> void:
 
 func to_dict() -> Dictionary:
 	return {
-		"version": 6,
+		"version": 10,
 		"day": GameClock.day,
 		"minutes": GameClock.minutes,
 		"money": money,
-		"gas": gas,
-		"gas_max": gas_max,
+		"spirit": spirit,
+		"body": body,
+		"body_max": body_max,
 		"flags": flags,
 		"props": props,
 		"npcs": npcs,
@@ -137,14 +192,26 @@ func to_dict() -> Dictionary:
 		"quests": quests,
 		"day_log": day_log,
 		"skipped_family_dinner": skipped_family_dinner,
+		"eating_out": eating_out,
+		"voices": voices,
+		"jar": jar,
+		"drinking": drinking,
+		"stash": stash,
+		"times_caught": times_caught,
+		"punishment": punishment,
+		"teen_time": teen_time,
+		"needles_today": needles_today,
+		"day_off": day_off,
 	}
 
 func from_dict(data: Dictionary) -> void:
 	GameClock.day = int(data.get("day", 1))
 	GameClock.minutes = int(data.get("minutes", 0))
 	money = int(data.get("money", 0))
-	gas = int(data.get("gas", GAS_BASE_MAX))
-	gas_max = int(data.get("gas_max", GAS_BASE_MAX))
+	spirit = int(data.get("spirit", SPIRIT_START))
+	# Saves before version 7 had Gas: it becomes Body.
+	body_max = mini(int(data.get("body_max", data.get("gas_max", METER_MAX))), METER_MAX)
+	body = mini(int(data.get("body", data.get("gas", METER_MAX))), body_max)
 	flags = data.get("flags", {})
 	props = data.get("props", {})
 	npcs = data.get("npcs", {})
@@ -158,9 +225,20 @@ func from_dict(data: Dictionary) -> void:
 	quests = data.get("quests", {})
 	day_log = data.get("day_log", [])
 	skipped_family_dinner = bool(data.get("skipped_family_dinner", data.get("skipped_dinner", false)))   # old saves: "skipped_dinner"
+	eating_out = bool(data.get("eating_out", false))
+	voices = data.get("voices", {})
+	jar = data.get("jar", {})
+	drinking = data.get("drinking", {})
+	stash = int(data.get("stash", 0))
+	times_caught = int(data.get("times_caught", 0))
+	punishment = data.get("punishment", {})
+	teen_time = int(data.get("teen_time", 0))
+	needles_today = int(data.get("needles_today", 0))
+	day_off = bool(data.get("day_off", false))
 
 	EventBus.minute_ticked.emit(GameClock.minutes)
-	EventBus.gas_changed.emit(gas, gas_max)
+	EventBus.spirit_changed.emit(spirit, METER_MAX)
+	EventBus.body_changed.emit(body, body_max)
 	EventBus.money_changed.emit(money)
 	EventBus.mom_mood_changed.emit(int(doris.get("mood", 60)))
 	EventBus.chores_changed.emit()

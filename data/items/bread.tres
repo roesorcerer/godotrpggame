@@ -11,5 +11,5 @@ description = "Half a loaf of white bread. The heel nobody wants is still in the
 icon = ExtResource("2_icon")
 category = 5
 max_stack = 20
-gas = 3
+body = 3
 eat_line = "Plain bread. It's something."

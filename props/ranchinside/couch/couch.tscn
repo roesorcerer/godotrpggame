@@ -7,7 +7,8 @@
 [sub_resource type="Resource" id="SeatActivity_tv"]
 script = ExtResource("3_activity")
 prompt = "Watch TV"
-restore_gas = 8
+id = &"tv"
+restore_spirit = 5
 minutes = 60
 line = "Reruns. The laugh track is louder than the rest of the house."
 
@@ -15,6 +16,7 @@ line = "Reruns. The laugh track is louder than the rest of the house."
 script = ExtResource("3_activity")
 prompt = "Read a book"
 id = &"read"
+restore_spirit = 5
 minutes = 45
 line = "A library paperback. You read the same page three times, then fifty more."
 

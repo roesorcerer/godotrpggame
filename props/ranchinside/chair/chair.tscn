@@ -13,7 +13,7 @@ animation = &"sit"
 from_hour = 6
 to_hour = 9
 id = &"breakfast"
-restore_gas = 20
+restore_body = 15
 minutes = 30
 line = "Cereal in front of the morning cartoons. Then out the door."
 
@@ -25,7 +25,7 @@ from_hour = 18
 to_hour = 22
 id = &"dinner"
 family_dinner = true
-restore_gas = 30
+restore_body = 20
 minutes = 45
 line = "Dinner with Mom and Bruce. You eat too fast to taste any of it."
 
