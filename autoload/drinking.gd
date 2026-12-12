@@ -44,6 +44,10 @@ const PROMISE_FACTOR := 0.3
 const PROMISE_DAYS_MIN := 3
 const PROMISE_DAYS_MAX := 5
 const MAX_IN_A_ROW := 3
+## Set when the scripted week-3 promise beat plays (Story names played beats
+## "beat_<id>"; the beat's id is w3_promise, workbench beat 13). Random
+## promises only happen after it.
+const FIRST_PROMISE_FLAG := &"beat_w3_promise"
 
 ## Proposed: Sight's warning signs show at dinner when tonight's odds reach this.
 const SIGN_CHANCE := 0.15
@@ -156,8 +160,9 @@ func start_night(kind: Kind) -> void:
 	by_week[str(_week())] = int(by_week.get(str(_week()), 0)) + 1
 	state["by_week"] = by_week
 	state["seen"] = false
-	if kind == Kind.FRIGHTENING:
-		# After a very bad night she swears she's done (GDD 5.15).
+	if kind == Kind.FRIGHTENING and GameState.has_flag(FIRST_PROMISE_FLAG):
+		# After a very bad night she swears she's done (GDD 5.15). The first
+		# promise is the scripted week-3 beat; random ones only come after it.
 		state["promise_until"] = GameClock.day + randi_range(PROMISE_DAYS_MIN, PROMISE_DAYS_MAX)
 	Mom.change(MOOD_PER_NIGHT)
 	var taken := Jar.vanish(JAR_TAKEN_BY_KIND[kind])

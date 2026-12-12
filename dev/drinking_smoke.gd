@@ -58,7 +58,15 @@ func _run() -> void:
 	GameState.drinking = {"by_week": {"1": 2}}
 	_check(Drinking.chance(400) == 0.0, "week 2 stops at its target plus one (2 nights)")
 
-	# --- a promise after a Frightening night ---
+	# --- no random promise before the scripted week-3 one ---
+	GameState.drinking = {}
+	GameClock.day = 15
+	Drinking.start_night(Drinking.Kind.FRIGHTENING)
+	GameClock.day = 17
+	_check(not Drinking.in_promise(), "no random promise before the scripted first one")
+
+	# --- after it, a Frightening night brings a promise ---
+	GameState.set_flag(Drinking.FIRST_PROMISE_FLAG)
 	GameState.drinking = {}
 	GameClock.day = 15
 	Drinking.start_night(Drinking.Kind.FRIGHTENING)
