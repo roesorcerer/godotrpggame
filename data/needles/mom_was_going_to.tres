@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NeedleData" format=3]
+
+[ext_resource type="Script" path="res://data/needle_data.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+id = &"mom_was_going_to"
+speaker = &"mom"
+line = "I was going to do that. Now it looks like I didn't."
+reason = "She's embarrassed you had to."
+escalation = "Fine. Do it all yourself, then. You always do."
+when = 0
+day_kind = 1
+min_mood = 0
+max_mood = 100
+weight = 1

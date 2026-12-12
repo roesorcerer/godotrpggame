@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NeedleData" format=3]
+
+[ext_resource type="Script" path="res://data/needle_data.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+id = &"mom_judging"
+speaker = &"mom"
+line = "You think I don't see you judging me?"
+reason = "She's ashamed of last night and she knows you know."
+escalation = "You don't get to judge me. You don't pay for anything in this house."
+when = 0
+day_kind = 0
+min_mood = 0
+max_mood = 64
+weight = 2

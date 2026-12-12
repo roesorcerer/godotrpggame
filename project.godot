@@ -36,6 +36,8 @@ Data="*uid://bccw0chb2ebmh"
 Enum="*uid://bqrnnyc50l2mx"
 DialogueManager="*uid://c3rodes2l3gxb"
 Story="*res://autoload/story.gd"
+Voices="*res://autoload/voices.gd"
+Needles="*res://autoload/needle_system.gd"
 
 [debug]
 

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NeedleData" format=3]
+
+[ext_resource type="Script" path="res://data/needle_data.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+id = &"bruce_shoes"
+speaker = &"bruce"
+line = "Shoes off. I'm not saying it again."
+reason = "The carpet is the one new thing he paid for."
+escalation = "I said off."
+when = 0
+day_kind = 0
+min_mood = 0
+max_mood = 100
+weight = 1

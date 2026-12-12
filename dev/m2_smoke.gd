@@ -71,7 +71,7 @@ func _run() -> void:
 	_check(ChoreSystem.perform(dishes), "dishes performed")
 	_check(GameState.body == GameState.body_max - dishes.body_cost, "Body spent, got %d" % GameState.body)
 	_check(GameClock.minutes == mins_before + dishes.minutes, "clock advanced by the chore")
-	_check(Mom.mood() == 50 + dishes.mood, "Mom's mood rose by %d, got %d" % [dishes.mood, Mom.mood()])
+	_check(Mom.mood() == 50 + ChoreSystem.HOUSEWORK_MOOD, "Mom's mood rose by %d, got %d" % [ChoreSystem.HOUSEWORK_MOOD, Mom.mood()])
 	_check(_chores_completed.has(&"dishes"), "chore_completed fired")
 	_check(GameState.day_log.any(func(e): return e.get("id") == &"dishes"), "the day log recorded it")
 
@@ -87,15 +87,11 @@ func _run() -> void:
 		_check(not ChoreSystem.perform(other), "a blocked chore does nothing")
 		_check(not ChoreSystem.is_done(other), "and isn't marked done")
 
-	# --- bedtime: every missed chore costs its mood ---
+	# --- bedtime: undone needs cost nothing (they feed the needles instead) ---
 	GameState.doris["mood"] = 80
-	var missed_cost := 0
-	for chore in ChoreSystem.remaining():
-		missed_cost += chore.mood
 	var summary := {}
 	ChoreSystem.close_day(summary)
-	_check(Mom.mood() == clampi(80 - missed_cost, 0, Mom.MAX_MOOD),
-		"missed chores cost %d mood, got %d" % [missed_cost, Mom.mood()])
+	_check(Mom.mood() == 80, "undone needs don't cost mood at bedtime, got %d" % Mom.mood())
 	_check(summary.has("chores_missed") and summary.has("mood_change"), "summary carries the outcome")
 
 	# --- Mom's tiers and breakfast ---

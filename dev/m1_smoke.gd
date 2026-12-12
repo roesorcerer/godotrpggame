@@ -133,7 +133,7 @@ func _run() -> void:
 	_check(up_player != null and up_spawn != null
 		and up_player.global_position.distance_to(up_spawn.global_position) < 1.0,
 		"player landed on Spawn_Upstairs")
-	_check(Mom._player_in_house(), "upstairs still counts as in the house (family dinner)")
+	_check(Mom.player_in_house(), "upstairs still counts as in the house (family dinner)")
 	var down := scene.find_child("StairsDown", true, false) as Stairs
 	# The editor's file picker stores a uid://; compare the file it points to.
 	var down_target := down.target_scene if down != null else ""

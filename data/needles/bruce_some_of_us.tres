@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NeedleData" format=3]
+
+[ext_resource type="Script" path="res://data/needle_data.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+id = &"bruce_some_of_us"
+speaker = &"bruce"
+line = "Some of us worked today."
+reason = "He didn't. He knows you know."
+escalation = "Keep talking. See what happens."
+when = 1
+day_kind = 0
+min_mood = 0
+max_mood = 100
+weight = 1

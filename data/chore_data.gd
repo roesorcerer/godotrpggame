@@ -22,8 +22,6 @@ extends Resource
 @export_range(0, 30) var body_cost := 4
 @export_range(5, 240, 5) var minutes := 30
 
-## How much Mom cares: gained when done, lost when missed.
-@export_range(1, 10) var mood := 3
 
 ## Story gating: off the list entirely until this flag is set.
 @export var requires_flag: StringName = &""

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NeedleData" format=3]
+
+[ext_resource type="Script" path="res://data/needle_data.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+id = &"mom_one_thing"
+speaker = &"mom"
+line = "You're the only one who gets me. So why can't you do one thing right?"
+reason = "She's scared. About money, about Bruce, about you seeing it."
+escalation = "Oh, so now you're mad at me. After everything I do for you?"
+when = 0
+day_kind = 0
+min_mood = 0
+max_mood = 100
+weight = 2

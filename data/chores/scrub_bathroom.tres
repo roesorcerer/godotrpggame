@@ -11,4 +11,3 @@ room = &"bathroom"
 weekdays = Array[int]([5])
 body_cost = 4
 minutes = 45
-mood = 4

@@ -1,6 +1,6 @@
 extends Node
 
-## Doris. Her mood is the one thing chores move. Like a Stardew friendship it
+## Doris. Housework lifts her mood a little (GDD 5.17). Like a Stardew friendship it
 ## can be ignored - nothing locks - but she gets meaner the longer you do.
 ## State lives in GameState.doris; this node is the rules.
 
@@ -126,7 +126,7 @@ func _serve_dinner() -> void:
 		EventBus.notice.emit("Six o'clock. Nobody's cooking. Mom's door is shut and the TV's on behind it.")
 		return
 	EventBus.notice.emit("Dinner. Mom sets your plate next to hers.")
-	if not _player_in_house():
+	if not player_in_house():
 		GameState.skipped_family_dinner = true
 		change(SKIPPED_DINNER_MOOD)
 
@@ -136,6 +136,6 @@ func _serve_dinner() -> void:
 const HOUSE_SCENES := [&"ranch_interior", &"ranch_second_floor_interior"]
 
 ## The player is on any floor of the house.
-func _player_in_house() -> bool:
+func player_in_house() -> bool:
 	var scene := get_tree().current_scene
 	return scene != null and StringName(scene.scene_file_path.get_file().get_basename()) in HOUSE_SCENES

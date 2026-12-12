@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NeedleData" format=3]
+
+[ext_resource type="Script" path="res://data/needle_data.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+id = &"bruce_dont_touch"
+speaker = &"bruce"
+line = "Don't touch that."
+reason = "Most of what's out here was his dad's. It's what's left."
+escalation = "Say that again."
+when = 0
+day_kind = 0
+min_mood = 0
+max_mood = 100
+weight = 2

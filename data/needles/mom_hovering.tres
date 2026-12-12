@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NeedleData" format=3]
+
+[ext_resource type="Script" path="res://data/needle_data.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+id = &"mom_hovering"
+speaker = &"mom"
+line = "You're hovering. Go be a teenager somewhere."
+reason = "She wants you close. She can't stand being watched."
+escalation = "Oh, so you want to fight? Great. Perfect day for it."
+when = 0
+day_kind = 1
+min_mood = 45
+max_mood = 100
+weight = 1

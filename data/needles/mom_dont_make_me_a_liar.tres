@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NeedleData" format=3]
+
+[ext_resource type="Script" path="res://data/needle_data.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+id = &"mom_dont_make_me_a_liar"
+speaker = &"mom"
+line = "Bruce says you're spoiled. I told him you're not. Don't make me a liar."
+reason = "They fought about you last night. She lost."
+escalation = "Wow. Okay. Maybe he's right."
+when = 0
+day_kind = 0
+min_mood = 0
+max_mood = 84
+weight = 1

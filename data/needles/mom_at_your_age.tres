@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NeedleData" format=3]
+
+[ext_resource type="Script" path="res://data/needle_data.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+id = &"mom_at_your_age"
+speaker = &"mom"
+line = "You're so lucky. Nobody did anything for me at your age."
+reason = "Nobody did. She's still angry about it, and you're the one who's here."
+escalation = "Don't you dare roll your eyes at me."
+when = 0
+day_kind = 0
+min_mood = 0
+max_mood = 100
+weight = 1

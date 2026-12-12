@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NeedleData" format=3]
+
+[ext_resource type="Script" path="res://data/needle_data.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+id = &"mom_quiet"
+speaker = &"mom"
+line = "Can you be quiet for one second of your life? My head."
+reason = "Her head is splitting. It isn't about you, even though she makes it about you."
+escalation = "Get out. Close the door. Close it."
+when = 0
+day_kind = 2
+min_mood = 0
+max_mood = 100
+weight = 2

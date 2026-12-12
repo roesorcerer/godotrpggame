@@ -21,6 +21,7 @@ func _ready() -> void:
 	_load_catalog()
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	EventBus.dialogue_response_chosen.connect(_on_response_chosen)
 	# Deferred: let everyone else hear the event first (the HUD starts its
 	# morning fade, SceneRouter places the player).
 	EventBus.day_started.connect(func(_d): _check.call_deferred(BeatData.Trigger.DAY_START, &""))
@@ -127,3 +128,16 @@ func _on_dialogue_ended(_resource: DialogueResource) -> void:
 		GameClock.release_pause()
 		EventBus.dialogue_finished.emit()
 
+
+## Answer tags written in .dialogue files: [#voice=heart] gives that voice a
+## point (GDD 5.3.1), [#teen_time=60] counts toward Be a teen (GDD 5.0).
+func _on_response_chosen(tags: PackedStringArray) -> void:
+	for tag in tags:
+		var parts := tag.split("=", false, 1)
+		if parts.size() != 2:
+			continue
+		match parts[0]:
+			"voice":
+				Voices.add_point(StringName(parts[1]))
+			"teen_time":
+				GameState.teen_time += int(parts[1])
