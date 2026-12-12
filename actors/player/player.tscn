@@ -2134,7 +2134,7 @@ position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_w8frs")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=300802170]
-zoom = Vector2(3, 3)
+zoom = Vector2(2, 2)
 script = ExtResource("3_pcam")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=446840681]

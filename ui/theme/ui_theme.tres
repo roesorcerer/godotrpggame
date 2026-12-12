@@ -1,106 +1,188 @@
 [gd_resource type="Theme" format=3 uid="uid://stn8yib4st57"]
 
-[ext_resource type="Texture2D" uid="uid://45w2q2odbjqc" path="res://ui/sprites/panel_container.png" id="1_0hks0"]
-[ext_resource type="FontFile" uid="uid://b4tovr8x6r1cs" path="res://ui/fonts/snowball.ttf" id="1_g0slf"]
-[ext_resource type="Texture2D" uid="uid://csrp8a8dt4ubl" path="res://ui/sprites/progress_empty.png" id="3_ipwhi"]
-[ext_resource type="Texture2D" uid="uid://ddxcyok6lb8r8" path="res://ui/sprites/progress_notch_green.png" id="4_gkhbr"]
-[ext_resource type="Texture2D" uid="uid://bnxv8rj1ndluu" path="res://ui/sprites/npc_dialogue.png" id="6_n16i7"]
-[ext_resource type="Texture2D" uid="uid://cbhh208igncnr" path="res://ui/sprites/panel_container_dark_2x.png" id="7_darkpanel"]
+[ext_resource type="FontFile" uid="uid://b7yblmi0oudoe" path="res://ui/fonts/internet_friends.ttf" id="1_font"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_backpack_slot"]
-content_margin_left = 3.0
+[sub_resource type="StyleBoxFlat" id="Frame"]
+content_margin_left = 5.0
 content_margin_top = 3.0
-content_margin_right = 3.0
-content_margin_bottom = 3.0
+content_margin_right = 5.0
+content_margin_bottom = 4.0
+bg_color = Color(0.816, 0.745, 0.612, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.329, 0.227, 0.145, 1)
+anti_aliasing = false
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_darkpanel"]
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
-texture = ExtResource("7_darkpanel")
-texture_margin_left = 6.0
-texture_margin_top = 6.0
-texture_margin_right = 6.0
-texture_margin_bottom = 6.0
+[sub_resource type="StyleBoxFlat" id="Slot"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.725, 0.620, 0.525, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.329, 0.227, 0.145, 1)
+anti_aliasing = false
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hudbox"]
+[sub_resource type="StyleBoxFlat" id="SlotSelected"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.949, 0.741, 0.478, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.329, 0.227, 0.145, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SlotLocked"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.420, 0.314, 0.322, 0.6)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="BarBack"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.420, 0.314, 0.322, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.329, 0.227, 0.145, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="BarBody"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.929, 0.576, 0.118, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="BarSpirit"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.808, 0.373, 0.408, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
 content_margin_left = 4.0
-content_margin_top = 3.0
-content_margin_right = 4.0
-content_margin_bottom = 3.0
-texture = ExtResource("1_0hks0")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_slot"]
-content_margin_left = 2.0
 content_margin_top = 2.0
-content_margin_right = 2.0
+content_margin_right = 4.0
 content_margin_bottom = 2.0
-texture = ExtResource("1_0hks0")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
+bg_color = Color(0.725, 0.620, 0.525, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.329, 0.227, 0.145, 1)
+anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_locked"]
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.949, 0.741, 0.478, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.329, 0.227, 0.145, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.420, 0.314, 0.322, 1)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.329, 0.227, 0.145, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.725, 0.620, 0.525, 0.5)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.420, 0.314, 0.322, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[sub_resource type="StyleBoxEmpty" id="BackpackSlotEmpty"]
 content_margin_left = 3.0
 content_margin_top = 3.0
 content_margin_right = 3.0
 content_margin_bottom = 3.0
-bg_color = Color(0.09, 0.09, 0.14, 0.6)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_slot_selected"]
-content_margin_left = 2.0
-content_margin_top = 2.0
-content_margin_right = 2.0
-content_margin_bottom = 2.0
-texture = ExtResource("1_0hks0")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
-modulate_color = Color(1, 0.82, 0.35, 1)
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g0slf"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6nfww"]
-texture = ExtResource("3_ipwhi")
-expand_margin_top = 9.0
-expand_margin_bottom = 9.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gkhbr"]
-texture = ExtResource("4_gkhbr")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h4nbh"]
-texture = ExtResource("6_n16i7")
-expand_margin_left = 23.0
-expand_margin_top = 11.0
-expand_margin_right = 23.0
-expand_margin_bottom = 11.0
 
 [resource]
-BackpackSlot/base_type = &"SpeechBox"
-BackpackSlot/styles/panel = SubResource("StyleBoxEmpty_backpack_slot")
+default_font = ExtResource("1_font")
+default_font_size = 12
+BackpackSlot/base_type = &"PanelContainer"
+BackpackSlot/styles/panel = SubResource("BackpackSlotEmpty")
+Button/colors/font_color = Color(0.329, 0.227, 0.145, 1)
+Button/colors/font_disabled_color = Color(0.420, 0.314, 0.322, 1)
+Button/colors/font_focus_color = Color(0.329, 0.227, 0.145, 1)
+Button/colors/font_hover_color = Color(0.329, 0.227, 0.145, 1)
+Button/colors/font_hover_pressed_color = Color(0.816, 0.745, 0.612, 1)
+Button/colors/font_pressed_color = Color(0.816, 0.745, 0.612, 1)
+Button/styles/disabled = SubResource("ButtonDisabled")
+Button/styles/focus = SubResource("Empty")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/pressed = SubResource("ButtonPressed")
 DarkPanel/base_type = &"PanelContainer"
-DarkPanel/styles/panel = SubResource("StyleBoxTexture_darkpanel")
-HudBox/base_type = &"SpeechBox"
-HudBox/styles/panel = SubResource("StyleBoxTexture_hudbox")
-InventorySlot/base_type = &"SpeechBox"
-InventorySlot/styles/panel = SubResource("StyleBoxTexture_slot")
-InventorySlotLocked/base_type = &"SpeechBox"
-InventorySlotLocked/styles/panel = SubResource("StyleBoxFlat_slot_locked")
-InventorySlotSelected/base_type = &"SpeechBox"
-InventorySlotSelected/styles/panel = SubResource("StyleBoxTexture_slot_selected")
-Label/fonts/daylabel = ExtResource("1_g0slf")
-Label/styles/normal = SubResource("StyleBoxEmpty_g0slf")
-ProgressBar/styles/background = SubResource("StyleBoxTexture_6nfww")
-ProgressBar/styles/fill = SubResource("StyleBoxTexture_gkhbr")
-SpeechBox/styles/panel = SubResource("StyleBoxTexture_h4nbh")
+HudBox/base_type = &"PanelContainer"
+InventorySlot/base_type = &"PanelContainer"
+InventorySlot/styles/panel = SubResource("Slot")
+InventorySlotLocked/base_type = &"PanelContainer"
+InventorySlotLocked/styles/panel = SubResource("SlotLocked")
+InventorySlotSelected/base_type = &"PanelContainer"
+InventorySlotSelected/styles/panel = SubResource("SlotSelected")
+Label/colors/font_color = Color(0.329, 0.227, 0.145, 1)
+Label/colors/font_outline_color = Color(0.329, 0.227, 0.145, 1)
+Label/styles/normal = SubResource("Empty")
+MutedLabel/base_type = &"Label"
+MutedLabel/colors/font_color = Color(0.420, 0.314, 0.322, 1)
+Panel/styles/panel = SubResource("Frame")
+PanelContainer/styles/panel = SubResource("Frame")
+ProgressBar/styles/background = SubResource("BarBack")
+ProgressBar/styles/fill = SubResource("BarBody")
+RichTextLabel/colors/default_color = Color(0.329, 0.227, 0.145, 1)
+RichTextLabel/styles/focus = SubResource("Empty")
+RichTextLabel/styles/normal = SubResource("Empty")
+SpeakerLabel/base_type = &"RichTextLabel"
+SpeakerLabel/colors/default_color = Color(0.420, 0.314, 0.322, 1)
+SpiritBar/base_type = &"ProgressBar"
+SpiritBar/styles/fill = SubResource("BarSpirit")
+TitleLabel/base_type = &"Label"
+TitleLabel/font_sizes/font_size = 16
+WarningLabel/base_type = &"Label"
+WarningLabel/colors/font_color = Color(0.620, 0.169, 0.176, 1)
+WorldLabel/base_type = &"Label"
+WorldLabel/colors/font_color = Color(0.949, 0.741, 0.478, 1)
+WorldLabel/colors/font_outline_color = Color(0.329, 0.227, 0.145, 1)
+WorldLabel/constants/outline_size = 2

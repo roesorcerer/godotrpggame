@@ -28,7 +28,7 @@ func open(title: String, options: Array, cancel_text := "Close") -> void:
 	_is_open = true
 	GameClock.request_pause()
 	_title.text = title
-	_close_label.text = "[Esc] %s" % cancel_text
+	_close_label.text = "Esc: %s" % cancel_text.to_lower()
 	for option in options:
 		_list.add_child(_make_button(option))
 	for button in _list.get_children():
@@ -72,7 +72,6 @@ func _make_button(option: Dictionary) -> Button:
 	var button := Button.new()
 	button.text = option.get("text", "")
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.add_theme_font_size_override("font_size", 9)
 	button.disabled = option.get("disabled", false)
 	var hint: String = option.get("hint", "")
 	button.focus_entered.connect(func() -> void: _hint.text = hint)

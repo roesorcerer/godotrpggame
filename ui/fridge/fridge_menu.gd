@@ -87,7 +87,6 @@ func _make_row(item: ItemData, count: int, in_fridge: bool) -> Button:
 	button.text = "%s  x%d" % [item.display_name, count]
 	button.icon = item.icon
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.add_theme_font_size_override("font_size", 9)
 	button.set_meta(&"item_id", item.id)
 	button.tooltip_text = "Take out" if in_fridge else "Put in the fridge"
 	button.pressed.connect(_on_row_pressed.bind(item.id, in_fridge))

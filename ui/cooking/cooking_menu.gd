@@ -10,8 +10,8 @@ extends CanvasLayer
 signal chosen(recipe: RecipeData)
 signal closed()
 
-const HAVE_COLOR := Color(0.75, 0.78, 0.73)
-const MISSING_COLOR := Color(1.0, 0.55, 0.5)
+const HAVE_COLOR := Palette.INK
+const MISSING_COLOR := Palette.RED
 const METHOD_TEXT := {
 	RecipeData.Method.STOVETOP: "Stovetop",
 	RecipeData.Method.OVEN: "Oven",
@@ -63,7 +63,6 @@ func _fill_list() -> void:
 		var button := Button.new()
 		button.text = recipe.display_name
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.add_theme_font_size_override("font_size", 9)
 		if not Cooking.can_cook(recipe):
 			button.modulate = Color(1, 1, 1, 0.55)
 		button.focus_entered.connect(_show.bind(recipe))
@@ -84,12 +83,11 @@ func _show(recipe: RecipeData) -> void:
 		_cook_button.disabled = true
 		return
 
-	_name.text = "%s  ·  %s, %d min" % [recipe.display_name, METHOD_TEXT[recipe.method], recipe.cook_minutes]
+	_name.text = "%s: %s, %d min" % [recipe.display_name, METHOD_TEXT[recipe.method], recipe.cook_minutes]
 	var short := Cooking.missing(recipe)
 	for item_id in recipe.ingredients:
 		var item := Inventory.get_item(item_id)
 		var label := Label.new()
-		label.add_theme_font_size_override("font_size", 9)
 		var item_name: String = item.display_name if item != null else String(item_id)
 		label.text = "%s  %d/%d" % [item_name, Cooking.count_of(item_id), recipe.ingredients[item_id]]
 		label.add_theme_color_override("font_color", MISSING_COLOR if short.has(item_id) else HAVE_COLOR)
