@@ -16,6 +16,7 @@ const FIRST_DAY := 2                   ## GDD 9.3: Mom's first needle is on day 
 const ACTION_CHANCE := 0.35            ## each action at home
 const LOW_MOOD := 40
 const LOW_MOOD_BONUS := 0.10           ## Mom's mood under 40
+const AFTER_DRINKING_BONUS := 0.15     ## the day after a drinking night
 const MESS_BONUS := 0.05               ## Proposed: each need left undone in the house
 const DINNER_CHANCE := 0.70
 const MAX_PER_DAY := 6
@@ -71,6 +72,8 @@ func action_chance() -> float:
 	var chance := ACTION_CHANCE
 	if Mom.mood() < LOW_MOOD:
 		chance += LOW_MOOD_BONUS
+	if Drinking.drank_last_night():
+		chance += AFTER_DRINKING_BONUS
 	chance += MESS_BONUS * ChoreSystem.remaining().size()
 	return chance
 
@@ -98,11 +101,15 @@ func _allowed() -> bool:
 func _try(when: NeedleData.When, chance: float) -> void:
 	if not _allowed():
 		return
+	var critics := critics_here()
+	for n in _catalog:
+		if n.daily and n.when == when and critics.has(n.speaker) and fits(n) and not _played_today(n.id):
+			deliver(n, critics[n.speaker])
+			return
 	if randf() >= chance:
 		return
-	var critics := critics_here()
 	var options := _catalog.filter(func(n: NeedleData) -> bool:
-		return n.when == when and critics.has(n.speaker) and fits(n))
+		return not n.daily and n.when == when and critics.has(n.speaker) and fits(n))
 	if options.is_empty():
 		return
 	var needle := _pick(options)
@@ -137,6 +144,11 @@ func fits(needle: NeedleData) -> bool:
 	if needle.speaker == &"mom" and (Mom.mood() < needle.min_mood or Mom.mood() > needle.max_mood):
 		return false
 	return true
+
+
+func _played_today(needle_id: StringName) -> bool:
+	return GameState.day_log.any(func(e: Dictionary) -> bool:
+		return e.get("kind") == "needle" and e.get("id") == needle_id)
 
 
 func _pick(options: Array) -> NeedleData:

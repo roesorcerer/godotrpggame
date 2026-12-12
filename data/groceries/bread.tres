@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GroceryData" format=3]
+
+[ext_resource type="Script" path="res://data/grocery_data.gd" id="1_gd"]
+
+[resource]
+script = ExtResource("1_gd")
+id = &"bread"
+item = &"bread"
+display_name = "White bread"
+pack_name = "a loaf"
+pack_size = 2
+price = 2
+weekly_packs = 2

@@ -25,6 +25,9 @@ func get_prompt(by: Node2D) -> String:
 func _on_interact(_by: Node2D) -> void:
 	if locked:
 		return
+	if Searches.is_grounded():
+		EventBus.notice.emit("You're not allowed out of your room today.")
+		return
 	if target_scene.is_empty():
 		push_warning("Stairs '%s' has no target_scene set." % name)
 		return

@@ -1,0 +1,74 @@
+# Drinking nights (GDD 5.15): one short scene per kind, played by the Drinking
+# autoload when you're home for it. PROPOSED drafts: Rowan to rework.
+# Content rules (GDD 7.6): no violence against the teen on screen; the
+# adults' fights are heard, not shown. Softened versions for the content
+# toggle still to come.
+# "Staying with Mom on a drinking night: -2 Spirit" (GDD 5.17).
+
+~ fun
+
+The kitchen radio is up loud. Mom is dancing with a dish towel. [ID:dn_fun_001]
+Mom: There you are! Come here. Come here, babe, dance with me. [ID:dn_fun_002]
+Mom: You're my best friend. You know that? My best friend in the whole world. [ID:dn_fun_003]
+Bruce is laughing at something on TV that isn't funny. The bottle on the counter is half gone. [ID:dn_fun_004]
+- Dance with her. [#voice=heart] [ID:dn_fun_r01]
+	do GameState.change_spirit(-2)
+	She spins you under her arm and almost falls. She laughs so hard she has to sit down. [ID:dn_fun_005]
+	It's almost fun. That's the worst part. [ID:dn_fun_006]
+- Say you're tired and go up. [#voice=grit] [ID:dn_fun_r02]
+	Mom: Boo. Boring. You're boring, you know that? [ID:dn_fun_007]
+	She's still singing when you close your door. [ID:dn_fun_008]
+=> END
+
+~ sad
+
+Mom is on the couch in the dark with the TV on mute. Her mascara has run. [ID:dn_sad_001]
+Mom: Sit with me. Just for a minute. [ID:dn_sad_002]
+Mom: My mother never once called me on my birthday. Not once. Did you know that? [ID:dn_sad_003]
+Mom: You'd call me. Wouldn't you? You'd call. [ID:dn_sad_004]
+- Sit with her. [#voice=heart] [ID:dn_sad_r01]
+	do GameState.change_spirit(-2)
+	You sit. She puts her head on your shoulder and tells you the same story three more times. [ID:dn_sad_005]
+	Around midnight she falls asleep. You put a blanket over her. [ID:dn_sad_006]
+- "I'd call." [#voice=sight] [ID:dn_sad_r02]
+	Mom: You say that now. [ID:dn_sad_007]
+	She isn't really talking to you. She's talking to Redding. [ID:dn_sad_008]
+- Go up to your room. [#voice=grit] [ID:dn_sad_r03]
+	You hear her crying through the floor for a long time. Then the TV. Then nothing. [ID:dn_sad_009]
+=> END
+
+~ mean
+
+Mom is at the kitchen table with a glass. She watches you come in. [ID:dn_mean_001]
+Mom: Oh, look who it is. [ID:dn_mean_002]
+Mom: You think you're better than me. Walking around here like you're better than everybody. [ID:dn_mean_003]
+Mom: You know who used to do that? Your father. [ID:dn_mean_004]
+Bruce turns the TV up. [ID:dn_mean_005]
+- "I didn't do anything." [#voice=nerve] [ID:dn_mean_r01]
+	Mom: You never do anything. That's the problem. You never do one thing. [ID:dn_mean_006]
+	She keeps going after you leave the room. You can hear her from the stairs. [ID:dn_mean_007]
+- Say nothing. Go upstairs. [#voice=grit] [ID:dn_mean_r02]
+	Mom: That's right. Walk away. Just like him. [ID:dn_mean_008]
+- Get her a glass of water. [#voice=heart] [ID:dn_mean_r03]
+	do GameState.change_spirit(-2)
+	She looks at the water like you've insulted her. Then she drinks it. [ID:dn_mean_009]
+	Mom: Don't think this makes us even. [ID:dn_mean_010]
+=> END
+
+~ frightening
+
+Something hits the wall downstairs. Glass. Then Bruce's voice, and Mom's over it, louder. [ID:dn_fri_001]
+A door slams so hard the picture on your wall goes crooked. [ID:dn_fri_002]
+Mom: Then go! Go! Nobody's stopping you! [ID:dn_fri_003]
+Bruce: Doris. Doris, sit down. [ID:dn_fri_004]
+- Go down and check on her. [#voice=heart] [ID:dn_fri_r01]
+	do GameState.change_spirit(-2)
+	The kitchen floor is glass. Mom is sitting in the middle of it with her shoes off. [ID:dn_fri_005]
+	Mom: Don't. Don't come in here, babe, you'll cut your feet. [ID:dn_fri_006]
+	You get the broom. Bruce goes out to the truck and doesn't come back in. [ID:dn_fri_007]
+- Stay in your room with the door shut. [#voice=grit] [ID:dn_fri_r02]
+	You put your back against the door and count until it's quiet. It takes a long time to get quiet. [ID:dn_fri_008]
+- Listen. Work out where everyone is. [#voice=sight] [ID:dn_fri_r03]
+	Mom in the kitchen. Bruce on the porch. The car keys are on the hook by the door. They're still on the hook. [ID:dn_fri_009]
+	You don't know why that's the thing you need to know. You just do. [ID:dn_fri_010]
+=> END

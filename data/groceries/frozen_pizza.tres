@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GroceryData" format=3]
+
+[ext_resource type="Script" path="res://data/grocery_data.gd" id="1_gd"]
+
+[resource]
+script = ExtResource("1_gd")
+id = &"frozen_pizza"
+item = &"frozen_pizza"
+display_name = "Frozen pizza"
+pack_name = "one pizza"
+pack_size = 1
+price = 4
+weekly_packs = 1

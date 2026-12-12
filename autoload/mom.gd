@@ -44,8 +44,8 @@ func _ready() -> void:
 ## A good day: Mom is able to look after the house and you. A bad day: she's
 ## hungover or passed out (GDD 5.7). Her schedule (mom.tscn), family dinner
 ## and who sleeps on the couch all follow this.
-## TODO(phase-b): set by the drinking-night roll (GDD 5.15, M6) and her dates;
-## until then it only changes through set_can_care() / the debug toggle.
+## Set every morning by Drinking (hungover after a drinking night); F8 still
+## flips it for testing.
 
 func can_care() -> bool:
 	return bool(GameState.doris.get("can_care", true))
@@ -122,6 +122,9 @@ func _on_anchor_reached(anchor: StringName) -> void:
 func _serve_dinner() -> void:
 	if GameState.eating_out:
 		return   # a story beat took the family out tonight
+	if Searches.punishment_today() == "no_dinner":
+		EventBus.notice.emit("Six o'clock. You can smell dinner. Nobody calls you down.")
+		return
 	if not can_care():
 		EventBus.notice.emit("Six o'clock. Nobody's cooking. Mom's door is shut and the TV's on behind it.")
 		return

@@ -4,9 +4,8 @@ extends Resource
 ## One thing Mom wants done. Authored as a .tres in data/chores/ - you should
 ## never have to open a script to add a chore.
 ##
-## Chores pay nothing. Doing one lifts Mom's mood; still undone at bedtime, it
-## costs the same amount. Like watering in Stardew: easy, daily, and the game
-## never makes you - she just gets meaner if you don't.
+## A need pays nothing. Doing one lifts Mom's mood a little
+## (ChoreSystem.HOUSEWORK_MOOD); leaving it gives the needles more to work with.
 
 @export var id: StringName = &""
 @export var display_name := ""

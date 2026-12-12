@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b8826jrlcpwlu"
+path="res://.godot/imported/drinking_nights.dialogue-016ba4bf2de2b476b12c5e4c1ca117b7.tres"
+
+[deps]
+
+source_file="res://dialogue/drinking_nights.dialogue"
+dest_files=["res://.godot/imported/drinking_nights.dialogue-016ba4bf2de2b476b12c5e4c1ca117b7.tres"]
+
+[params]
+
+defaults=true

@@ -34,5 +34,8 @@ enum DayKind {
 @export_range(0, 100) var min_mood := 0
 @export_range(0, 100) var max_mood := 100
 @export var requires_flag: StringName = &""
+## Comes once a day without a roll while it fits, the first time a critic
+## is around (GDD 5.10.2: the freeloader needle after a short jar).
+@export var daily := false
 ## Relative odds against the other needles that fit the moment.
 @export_range(1, 10) var weight := 1

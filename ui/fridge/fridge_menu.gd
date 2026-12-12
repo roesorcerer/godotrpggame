@@ -1,7 +1,8 @@
 class_name FridgeMenu
 extends CanvasLayer
 
-## What's in the kitchen fridge (left) and the food in your backpack (right).
+## The jar and the calendar on the fridge (top), what's in the kitchen fridge
+## (left) and the food in your backpack (right).
 ## Click an item to move one across; Shift+click moves the whole stack.
 ## Time stops while it's open. The fridge opens it with open() and closes its
 ## door when `closed` fires; the menu frees itself.
@@ -15,6 +16,8 @@ const EMPTY_TEXT := "Ketchup, a box of baking soda, and nothing else."
 @onready var _backpack_list: VBoxContainer = %BackpackList
 @onready var _empty_label: Label = %EmptyLabel
 @onready var _info: Label = %Info
+@onready var _jar_label: Label = %JarLabel
+@onready var _pay_button: Button = %PayButton
 
 var _is_open := false
 var _refresh_queued := false
@@ -25,6 +28,9 @@ func _ready() -> void:
 	# One click changes both the fridge and the backpack; redraw once.
 	EventBus.fridge_changed.connect(_queue_refresh)
 	EventBus.inventory_changed.connect(_queue_refresh)
+	EventBus.jar_changed.connect(_queue_refresh)
+	EventBus.money_changed.connect(func(_m): _queue_refresh())
+	_pay_button.pressed.connect(func() -> void: Jar.pay(Jar.owed()))
 
 
 func open() -> void:
@@ -50,6 +56,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		close()
 
 
+## The coffee can on top, the calendar taped to the door.
+func _refresh_jar() -> void:
+	_jar_label.text = "The jar has $%d in it. %s Your share this week is $%d, and you've put in $%d." \
+			% [Jar.balance(), Jar.calendar_text(), Jar.share(), Jar.paid()]
+	var amount := mini(Jar.owed(), GameState.money)
+	if Jar.owed() == 0:
+		_pay_button.text = "Paid up"
+	elif amount == 0:
+		_pay_button.text = "You're broke"
+	else:
+		_pay_button.text = "Put in $%d" % amount
+	_pay_button.disabled = amount == 0
+
+
 func _queue_refresh() -> void:
 	if not _refresh_queued:
 		_refresh_queued = true
@@ -65,6 +85,7 @@ func _refresh() -> void:
 	var focus_id: StringName = focused.get_meta(&"item_id", &"") if focused != null else &""
 	var focus_in_fridge := focused != null and focused.get_parent() == _fridge_list
 
+	_refresh_jar()
 	_clear(_fridge_list)
 	_clear(_backpack_list)
 	for row in Cooking.fridge_contents():

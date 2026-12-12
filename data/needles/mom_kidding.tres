@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NeedleData" format=3]
+
+[ext_resource type="Script" path="res://data/needle_data.gd" id="1_nd"]
+
+[resource]
+script = ExtResource("1_nd")
+id = &"mom_kidding"
+speaker = &"mom"
+line = "Freeloader. I'm kidding. Mostly."
+reason = "She's ashamed she needs your money at all."
+escalation = "Oh, now you're sensitive? Pay the jar."
+requires_flag = &"jar_short"
+daily = true

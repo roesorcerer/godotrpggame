@@ -170,6 +170,14 @@ func _fridge_add(item_id: StringName, amount: int) -> void:
 		GameState.fridge.erase(item_id)
 
 
+## Saturday's shopping (Jar) puts food straight into the fridge.
+func stock(item_id: StringName, count: int) -> void:
+	if count <= 0:
+		return
+	_fridge_add(item_id, count)
+	EventBus.fridge_changed.emit()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not OS.is_debug_build() or not event is InputEventKey or not event.pressed or event.echo:
 		return
