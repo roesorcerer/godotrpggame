@@ -1,7 +1,9 @@
 extends Node
 
 ## Plays story beats (data/beats/*.tres) when their moment comes: the start
-## of a day, or arriving somewhere. Each beat plays once; that's remembered
+## of a day, arriving somewhere, or the night (9 PM, or bedtime if that's
+## first). A beat is pinned to one day or given a window (from_day /
+## until_day) and plays at its first chance in it. Each beat plays once; that's remembered
 ## as the GameState flag "beat_<id>", so it saves with everything else.
 ##
 ## Also the one place that tells the game a dialogue is open: it holds the
@@ -26,6 +28,7 @@ func _ready() -> void:
 	# morning fade, SceneRouter places the player).
 	EventBus.day_started.connect(func(_d): _check.call_deferred(BeatData.Trigger.DAY_START, &""))
 	EventBus.place_visited.connect(func(p): _check.call_deferred(BeatData.Trigger.PLACE_VISITED, p))
+	EventBus.anchor_reached.connect(_on_anchor_reached)
 
 
 func _load_catalog() -> void:
@@ -51,8 +54,31 @@ func is_playing() -> bool:
 
 
 ## A story beat is set for this day; punishments move off it (GDD 5.10.2).
+## A window that hasn't played yet counts for every day in it.
 func has_beat_on(day: int) -> bool:
-	return _beats.any(func(b: BeatData) -> bool: return b.day == day)
+	return _beats.any(func(b: BeatData) -> bool:
+		if b.day == day:
+			return true
+		return b.until_day > 0 and in_window(b, day) and not has_played(b.id) \
+			and (b.after == &"" or has_played(b.after)) \
+			and (b.requires_flag == &"" or GameState.has_flag(b.requires_flag)) \
+			and (b.unless_played == &"" or not has_played(b.unless_played)))
+
+
+## Bedtime: a NIGHT beat that hasn't had its 9 PM yet plays before the teen
+## sleeps. The bed awaits this before ending the day.
+func before_sleep() -> void:
+	if _playing or _open_dialogues > 0 or not _enabled():
+		return
+	for beat in _beats:
+		if _is_due(beat, BeatData.Trigger.NIGHT, &""):
+			await _play(beat)
+			return
+
+
+func _on_anchor_reached(anchor: StringName) -> void:
+	if anchor == &"night":
+		_check.call_deferred(BeatData.Trigger.NIGHT, &"")
 
 
 func has_played(beat_id: StringName) -> bool:
@@ -69,7 +95,9 @@ func _enabled() -> bool:
 
 
 func _check(trigger: BeatData.Trigger, place: StringName) -> void:
-	if _playing or not _enabled():
+	# Never over another scene (a needle, a drinking night): a window beat
+	# gets its next chance, and a NIGHT beat still has bedtime.
+	if _playing or _open_dialogues > 0 or not _enabled():
 		return
 	for beat in _beats:
 		if _is_due(beat, trigger, place):
@@ -80,10 +108,20 @@ func _check(trigger: BeatData.Trigger, place: StringName) -> void:
 func _is_due(beat: BeatData, trigger: BeatData.Trigger, place: StringName) -> bool:
 	return beat.trigger == trigger \
 		and (trigger != BeatData.Trigger.PLACE_VISITED or beat.place == place) \
-		and (beat.day == 0 or beat.day == GameClock.day) \
+		and in_window(beat, GameClock.day) \
 		and not has_played(beat.id) \
+		and (beat.unless_played == &"" or not has_played(beat.unless_played)) \
 		and (beat.after == &"" or has_played(beat.after)) \
 		and (beat.requires_flag == &"" or GameState.has_flag(beat.requires_flag))
+
+
+## Day `day` is inside the beat's day, or its from_day..until_day window.
+func in_window(beat: BeatData, day: int) -> bool:
+	if beat.day != 0 and beat.day != day:
+		return false
+	if beat.from_day > 0 and day < beat.from_day:
+		return false
+	return beat.until_day == 0 or day <= beat.until_day
 
 
 func _play(beat: BeatData) -> void:

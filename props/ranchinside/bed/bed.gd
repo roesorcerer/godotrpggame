@@ -23,4 +23,6 @@ func _on_interact(_by: Node2D) -> void:
 	if GameClock.clock_hour() < too_early_hour:
 		return
 	EventBus.interaction_prompt.emit("")
+	# Tonight's story (a NIGHT beat) gets its moment before the lights go out.
+	await Story.before_sleep()
 	GameClock.end_day(false)

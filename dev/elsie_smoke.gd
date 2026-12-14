@@ -58,7 +58,9 @@ func _run() -> void:
 	_check(res != null and res.cues.has("approach"), "the beat compiles with an approach cue")
 	# The beat is data: day 8, at Alder Hollow.
 	var beat: BeatData = load("res://data/beats/d08_approach.tres")
-	_check(beat.day == 8 and beat.place == &"alder_grove", "the beat plays on day 8 at Alder Hollow")
+	_check(beat.place == &"alder_grove" and beat.from_day == 8 and beat.until_day == 10,
+		"the beat plays on the first Alder Hollow visit, days 8-10")
+	_run_windows()
 
 	for approach in 3:
 		for jacks in 4:
@@ -81,3 +83,48 @@ func _run() -> void:
 			var tell: bool = played["texts"].any(func(t): return "Cross my heart" in t)
 			_check(tell == (jacks == 2), "%s: 'Cross my heart' only on the Nerve answer" % label)
 	_finished = true
+
+
+## Beat windows, the windowsill fallback, and the walk's teen time.
+func _run_windows() -> void:
+	var approach: BeatData = load("res://data/beats/d08_approach.tres")
+	var sill: BeatData = load("res://data/beats/d08_jacks_sill.tres")
+	var missed: BeatData = load("res://data/beats/d10_jacks_missed.tres")
+	var visit := BeatData.Trigger.PLACE_VISITED
+	var night := BeatData.Trigger.NIGHT
+	GameState.flags = {}
+	for day in [7, 8, 9, 10, 11]:
+		GameClock.day = day
+		var due := Story._is_due(approach, visit, &"alder_grove")
+		_check(due == (day >= 8 and day <= 10), "approach due on day %d: %s" % [day, due])
+	GameClock.day = 9
+	_check(not Story._is_due(approach, visit, &"ranch"), "the approach only plays at Alder Hollow")
+	_check(Story.has_beat_on(9), "an unplayed window keeps punishments off its days")
+
+	# No visit by the night of day 10: the jacks come to you.
+	GameClock.day = 9
+	_check(not Story._is_due(missed, night, &""), "the fallback waits for day 10")
+	GameClock.day = 10
+	_check(Story._is_due(missed, night, &""), "day 10, no visit: the jacks on the windowsill")
+	_check(not Story._is_due(sill, night, &""), "and not the after-the-approach version")
+	_check(not Story._is_due(missed, BeatData.Trigger.DAY_START, &""), "the fallback is a night scene")
+
+	# Visited and lost the jacks: they're on the sill that night; no fallback.
+	GameState.set_flag(Story._flag(approach.id))
+	GameClock.day = 8
+	_check(not Story._is_due(approach, visit, &"alder_grove"), "the approach plays once")
+	_check(not Story._is_due(sill, night, &""), "kept the jacks: nothing on the sill")
+	_check(not Story.has_beat_on(9), "a played window frees its days")
+	GameState.set_flag(&"elsie_jacks_on_sill")
+	_check(Story._is_due(sill, night, &""), "lost or left them: on the sill that night")
+	GameClock.day = 10
+	_check(not Story._is_due(missed, night, &""), "the fallback never plays after the approach")
+
+	var res: DialogueResource = load("res://dialogue/w2_jacks_sill.dialogue")
+	_check(res.cues.has("after_approach") and res.cues.has("missed"), "the windowsill scenes compile")
+
+	# Teen time for the walk up: only days 2-5, before the board opens.
+	var arrival := load("res://world/alder_grove/hollow_arrival.gd")
+	for day in [1, 2, 5, 6, 8]:
+		_check(arrival.is_wandering_day(day) == (day >= 2 and day <= 5),
+			"the walk up is teen time on day %d: %s" % [day, arrival.is_wandering_day(day)])

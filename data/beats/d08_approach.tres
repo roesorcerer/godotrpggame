@@ -10,4 +10,5 @@ dialogue = ExtResource("2_dlg")
 title = "approach"
 trigger = 1
 place = &"alder_grove"
-day = 8
+from_day = 8
+until_day = 10

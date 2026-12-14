@@ -157,7 +157,7 @@ hotbar_prev={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogue/w1_d01_arrival.dialogue", "res://dialogue/drinking_nights.dialogue", "res://dialogue/w1_benny_gate.dialogue", "res://dialogue/w2_d08_approach.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogue/w1_d01_arrival.dialogue", "res://dialogue/drinking_nights.dialogue", "res://dialogue/w1_benny_gate.dialogue", "res://dialogue/w2_d08_approach.dialogue", "res://dialogue/w2_jacks_sill.dialogue")
 
 [layer_names]
 

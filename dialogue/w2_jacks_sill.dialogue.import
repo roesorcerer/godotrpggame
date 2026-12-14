@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://mrj0lbqk0vlj"
+path="res://.godot/imported/w2_jacks_sill.dialogue-b49eb2a4b5354b148a47b0de1bf93319.tres"
+
+[deps]
+
+source_file="res://dialogue/w2_jacks_sill.dialogue"
+dest_files=["res://.godot/imported/w2_jacks_sill.dialogue-b49eb2a4b5354b148a47b0de1bf93319.tres"]
+
+[params]
+
+defaults=true

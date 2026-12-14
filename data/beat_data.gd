@@ -8,6 +8,7 @@ extends Resource
 enum Trigger {
 	DAY_START,       ## as the day begins (after the morning fade)
 	PLACE_VISITED,   ## on arriving in `place` (a scene's file name)
+	NIGHT,           ## at 9 PM, or at bedtime if the teen goes to bed first
 }
 
 @export var id: StringName = &""
@@ -21,9 +22,15 @@ enum Trigger {
 @export var place: StringName = &""
 ## Only on this day of the summer. 0 = any day.
 @export_range(0, 28) var day := 0
+## A window instead of one day: the first chance from `from_day` to
+## `until_day` (inclusive). 0 = no limit on that side.
+@export_range(0, 28) var from_day := 0
+@export_range(0, 28) var until_day := 0
 ## Only once this beat has played (chains a day's scenes in order).
 @export var after: StringName = &""
 @export var requires_flag: StringName = &""
+## Never once this beat has played (a fallback for a beat that was missed).
+@export var unless_played: StringName = &""
 
 @export_group("While it plays")
 ## Play over a black screen: car rides and other scenes with no map.

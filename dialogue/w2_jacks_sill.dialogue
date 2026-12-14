@@ -1,0 +1,25 @@
+# Elsie: the jacks on the windowsill (workbench 3.4).
+# Two ways in, one object. Neither is a decision: no voice points, no teen time.
+#   ~ after_approach  the night after beat 1, if the jacks went down the drain or
+#                     were left (elsie_jacks_on_sill). Beat d08_jacks_sill.
+#   ~ missed          no Alder Hollow visit on days 8-10: Elsie comes to you
+#                     instead, on the night of day 10. Beat d10_jacks_missed.
+# The solstice (beat 2, day 11) plays either way.
+
+~ after_approach
+
+When you get to your room, the window is shut, the way you left it. [ID:w2_sill_001]
+The jacks are on the sill anyway. All six, and the red ball, in a row. [ID:w2_sill_002]
+They're cold, and wet, like they came up out of the drain. [ID:w2_sill_003]
+Somewhere in the wall a pipe knocks. Twice, then a gap, then three times. [ID:w2_sill_004]
+=> END
+
+~ missed
+
+When you get back to your room, there's something on the windowsill. [ID:w2_sill_010]
+Jacks. Six of them, iron, the points worn smooth, and a little red rubber ball. [ID:w2_sill_011]
+They weren't there this morning. Nobody in this house plays jacks. [ID:w2_sill_012]
+They're laid out in a row, waiting for someone to take a turn. [ID:w2_sill_013]
+Somewhere in the wall a pipe knocks, like somebody asking. [ID:w2_sill_014]
+do GameState.set_flag(&"elsie_jacks_on_sill")
+=> END

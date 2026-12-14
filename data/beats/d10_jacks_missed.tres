@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BeatData" format=3]
+
+[ext_resource type="Script" path="res://data/beat_data.gd" id="1_beat"]
+[ext_resource type="Resource" path="res://dialogue/w2_jacks_sill.dialogue" id="2_dlg"]
+
+[resource]
+script = ExtResource("1_beat")
+id = &"d10_jacks_missed"
+dialogue = ExtResource("2_dlg")
+title = "missed"
+trigger = 2
+day = 10
+unless_played = &"d08_approach"

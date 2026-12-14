@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BeatData" format=3]
+
+[ext_resource type="Script" path="res://data/beat_data.gd" id="1_beat"]
+[ext_resource type="Resource" path="res://dialogue/w2_jacks_sill.dialogue" id="2_dlg"]
+
+[resource]
+script = ExtResource("1_beat")
+id = &"d08_jacks_sill"
+dialogue = ExtResource("2_dlg")
+title = "after_approach"
+trigger = 2
+from_day = 8
+until_day = 10
+after = &"d08_approach"
+requires_flag = &"elsie_jacks_on_sill"

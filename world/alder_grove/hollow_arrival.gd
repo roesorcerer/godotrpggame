@@ -1,9 +1,10 @@
 extends Node
 
-## Arriving at Alder Hollow on foot (decision 97).
-##   - The trail is open from day 1. Before day 6 the resort is still closed
+## Arriving at Alder Hollow on foot before it opens (decision 97).
+##   - The trail is open from day 1. On days 2-5 the resort is still closed
 ##     up: only Benny is there, at the gate. "Board goes up Saturday, kid."
-##   - The walk through the woods counts as teen time, once a day.
+##   - Those walks are the teen wandering on their own, so they count as teen
+##     time, once a day. From day 6 the walk is just travel.
 ## Day 1's visit is the opening beat (data/beats/d01_4_hollow.tres), so this
 ## stays out of it.
 
@@ -18,17 +19,20 @@ func _ready() -> void:
 
 
 func _on_place_visited(place: StringName) -> void:
-	if place != PLACE or GameClock.day <= 1:
+	if place != PLACE or not is_wandering_day(GameClock.day):
 		return
 	_count_walk()
-	if GameClock.day >= OPEN_DAY:
-		return
 	while SceneRouter.is_travelling() or Story.is_playing():
 		await get_tree().process_frame
 	DialogueManager.show_dialogue_balloon(load(SCENES_PATH), "gate")
 
 
-## The walk up is the teen's own time - once a day, however many trips.
+## Days 2-5: the resort is closed, and a walk up is the teen's own time.
+static func is_wandering_day(day: int) -> bool:
+	return day >= 2 and day < OPEN_DAY
+
+
+## Wandering up before the board opens - once a day, however many trips.
 func _count_walk() -> void:
 	var walked := GameState.day_log.any(func(e: Dictionary) -> bool: return e.get("kind") == "trail_walk")
 	if walked:
