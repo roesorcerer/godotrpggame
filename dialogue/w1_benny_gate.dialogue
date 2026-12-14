@@ -1,0 +1,8 @@
+# Alder Hollow before day 6 (decision 97): the trail is open, the resort isn't.
+# Plays on every visit from day 2 to day 5 (world/alder_grove/hollow_arrival.gd).
+
+~ gate
+
+The gate's pulled across the drive. Someone's on a ladder by the office, painting over the old hours. [ID:w1_gate_001]
+Benny: Board goes up Saturday, kid. Come back then. [ID:w1_gate_002]
+=> END

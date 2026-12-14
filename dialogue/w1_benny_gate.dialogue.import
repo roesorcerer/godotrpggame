@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://6h7qxgafp7kj"
+path="res://.godot/imported/w1_benny_gate.dialogue-8920065bce4310182eaed090dd4dd873.tres"
+
+[deps]
+
+source_file="res://dialogue/w1_benny_gate.dialogue"
+dest_files=["res://.godot/imported/w1_benny_gate.dialogue-8920065bce4310182eaed090dd4dd873.tres"]
+
+[params]
+
+defaults=true

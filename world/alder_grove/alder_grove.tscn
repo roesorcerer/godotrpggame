@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://s314crypdeoy" path="res://props/alder_grove/RVs/rv_right_one.tscn" id="9_dljvw"]
 [ext_resource type="Script" uid="uid://cri62ehg6ea2s" path="res://props/door/door.gd" id="21_doorgd"]
 [ext_resource type="PackedScene" uid="uid://dvqt4otdhmfp" path="res://actors/player/player.tscn" id="22_player"]
+[ext_resource type="Script" path="res://world/alder_grove/hollow_arrival.gd" id="40_arrival"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(24, 48)
@@ -83,6 +84,9 @@ tile_set = ExtResource("1_losta")
 
 [node name="Pool" parent="World/Buildings" unique_id=319554799 instance=ExtResource("5_pu7wd")]
 position = Vector2(1120, -576)
+
+[node name="HollowArrival" type="Node" parent="World" unique_id=1873305100]
+script = ExtResource("40_arrival")
 
 [node name="ToRanch" type="Area2D" parent="World" unique_id=282381135]
 position = Vector2(-672, 176)
