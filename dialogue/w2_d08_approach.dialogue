@@ -1,0 +1,74 @@
+# Beat 7: Elsie, beat 1 (Approach)
+# Day 8, Mon, Jun 18, 2001. Alder Hollow, the pool and bathhouse. Workbench 3.3 beat 7, 3.4.
+# Demo exception (GDD decision 96): Elsie is drawn on day 7 whatever the voices are.
+# Two decisions (how you approach, how you answer the jacks), at most 2 voice points.
+# Playing jacks with her is NOT teen time. Elsie is heard and felt, never seen here.
+#
+# New flags (listed in the workbench, set here):
+#   elsie_approached     this beat played to the end
+#   elsie_clue_initials  passed the Sight check: the jacks spell E.M. (her first clue)
+#   elsie_jacks_on_sill  failed the check or left them: they turn up on your windowsill tonight
+#
+# Response tags: [#voice=sight|grit|heart|nerve] +1 to that voice (GDD 5.3.1).
+
+~ approach
+
+The bathhouse door is propped open with a cinder block. Inside it smells like wet concrete and old chlorine. [ID:w2_d08_approach_001]
+Light comes through the high windows in stripes. Half the tiles are cracked. A swim ring from some other summer hangs on a nail, gone white. [ID:w2_d08_approach_002]
+In the back, metal clangs on metal. Somebody swears at it, quietly, like he's used to it. [ID:w2_d08_approach_003]
+Kevin: Watch the floor. Drain's backed up. [ID:w2_d08_approach_004]
+Then a cough. Small and wet, from somewhere past the shower stalls. [ID:w2_d08_approach_005]
+Kevin doesn't look up. [ID:w2_d08_approach_006]
+- Help Kevin with the pipe. [#voice=grit] [ID:w2_d08_approach_r01]
+	You hold the flashlight while he works the wrench. He doesn't say thanks. He moves over so you can see better, which is the same thing. [ID:w2_d08_approach_007]
+	Kevin: Union's rusted through. Whole building's like this. You fix one thing, it pushes the water somewhere else. [ID:w2_d08_approach_008]
+	The cough again. He turns the wrench a quarter turn harder. [ID:w2_d08_approach_009]
+	Kevin: Pipes knock. You'll hear all kinds of stuff in here. Don't let it get to you. [ID:w2_d08_approach_010]
+	At the end of the hall there's a door with a padlock gone orange with rust. You ask what's in there. [ID:w2_d08_approach_011]
+	Kevin: Office. Been locked since before Benny's dad. Nobody's got the key. [ID:w2_d08_approach_012]
+	Kevin: Hand me the rag. [ID:w2_d08_approach_013]
+- Follow the cough. [#voice=sight] [ID:w2_d08_approach_r02]
+	You go past the stalls toward the sound. It stays one stall ahead of you, the way an echo does. [ID:w2_d08_approach_014]
+	if Voices.level("sight") >= 2
+		The water under the floor sounds like talking. Like somebody counting under their breath. [ID:w2_d08_approach_015]
+	At the last stall the tile is dry, and the cough stops, and the quiet after it feels like somebody holding their breath. [ID:w2_d08_approach_016]
+- Sit on the steps and wait. [#voice=heart] [ID:w2_d08_approach_r03]
+	You sit on the bathhouse steps with your back to the door, the way you'd wait out a little kid hiding under a bed. [ID:w2_d08_approach_017]
+	You don't call out. You don't look. [ID:w2_d08_approach_018]
+	The cough comes once more, closer. Then nothing. [ID:w2_d08_approach_019]
+
+When you look down, there are jacks on the step beside you. Six of them and a red rubber ball. [ID:w2_d08_approach_020]
+They weren't there a minute ago. They're old. Iron, not plastic, the points worn smooth by somebody's hands. [ID:w2_d08_approach_021]
+- Pick them up and play a round. [#voice=heart] [ID:w2_d08_approach_r04]
+	Onesies. Toss the ball, scoop one, catch. You used to be good at this. [ID:w2_d08_approach_022]
+	On twosies you fumble, and something cold closes over your fingers. Small fingers. Just long enough to help you catch. [ID:w2_d08_approach_023]
+	Elsie: Your go again. [ID:w2_d08_approach_024]
+	You don't look up. You have a feeling that if you look, it stops. [ID:w2_d08_approach_025]
+	You play until the light through the windows goes orange. [ID:w2_d08_approach_026]
+	Elsie: You'll come back tomorrow? [ID:w2_d08_approach_027]
+	When you finally look up, there's nobody on the steps. The ball is cold, like it's been sitting in the water. [ID:w2_d08_approach_028]
+- Read the pattern. (Sight, {{Voices.chance("sight", 7)}} in 100) [#voice=sight] [ID:w2_d08_approach_r05]
+	if Voices.check("sight", 7)
+		They aren't laid out in a row. Three in a line with three across the top, then two, then a gap, then three that lean together. [ID:w2_d08_approach_029]
+		An E. An M. [ID:w2_d08_approach_030]
+		Somebody's initials, done the way a kid writes her name on everything she owns. [ID:w2_d08_approach_031]
+		do GameState.set_flag(&"elsie_clue_initials")
+	else
+		You crouch to look closer, and Kevin's push broom comes down the steps without stopping. The jacks skitter across the concrete and rattle down the floor drain. [ID:w2_d08_approach_032]
+		Kevin: Kids leave junk everywhere. [ID:w2_d08_approach_033]
+		There aren't any kids here. You both know it. He keeps sweeping. [ID:w2_d08_approach_034]
+		do GameState.set_flag(&"elsie_jacks_on_sill")
+- "I know you're there." [#voice=nerve] [ID:w2_d08_approach_r06]
+	It comes out louder than you meant. It goes around the tile and comes back. [ID:w2_d08_approach_035]
+	The jacks scatter, like a foot kicked them. [ID:w2_d08_approach_036]
+	Elsie: I wasn't hiding. [ID:w2_d08_approach_037]
+	Elsie: Cross my heart. [ID:w2_d08_approach_038]
+	Kevin: You say something? [ID:w2_d08_approach_039]
+	You say no. In the drain, something small and iron rolls to a stop. [ID:w2_d08_approach_040]
+- Leave them where they are. [ID:w2_d08_approach_r07]
+	You leave them. Whatever wants you to play, you've had enough people want things from you this week. [ID:w2_d08_approach_041]
+	Behind you, very quietly, somebody picks them up one at a time. [ID:w2_d08_approach_042]
+	do GameState.set_flag(&"elsie_jacks_on_sill")
+
+do GameState.set_flag(&"elsie_approached")
+=> END

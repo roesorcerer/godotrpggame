@@ -121,6 +121,17 @@ func roll(voice: StringName, difficulty: int, extra := 0) -> Dictionary:
 	}
 
 
+## A quick check from a .dialogue file (GDD 5.3.2): rolls, logs it, and
+## answers pass or fail, so a scene can branch on it directly:
+##     if Voices.check("sight", 7)
+## Show the odds on the option first with {{Voices.chance("sight", 7)}}.
+func check(voice: StringName, difficulty: int, extra := 0) -> bool:
+	var result := roll(voice, difficulty, extra)
+	GameState.day_log.append({"kind": "check", "voice": voice,
+		"difficulty": difficulty, "passed": result["passed"]})
+	return result["passed"]
+
+
 static func _passes(a: int, b: int, bonus: int, difficulty: int) -> bool:
 	if a == 6 and b == 6:
 		return true

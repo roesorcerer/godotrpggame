@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://7r02wcl5jtng"
+path="res://.godot/imported/w2_d08_approach.dialogue-63d5cd2229d4e5e1fab87fcc55f598f9.tres"
+
+[deps]
+
+source_file="res://dialogue/w2_d08_approach.dialogue"
+dest_files=["res://.godot/imported/w2_d08_approach.dialogue-63d5cd2229d4e5e1fab87fcc55f598f9.tres"]
+
+[params]
+
+defaults=true

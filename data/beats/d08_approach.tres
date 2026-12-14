@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BeatData" format=3]
+
+[ext_resource type="Script" path="res://data/beat_data.gd" id="1_beat"]
+[ext_resource type="Resource" path="res://dialogue/w2_d08_approach.dialogue" id="2_dlg"]
+
+[resource]
+script = ExtResource("1_beat")
+id = &"d08_approach"
+dialogue = ExtResource("2_dlg")
+title = "approach"
+trigger = 1
+place = &"alder_grove"
+day = 8

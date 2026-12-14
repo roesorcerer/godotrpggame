@@ -373,7 +373,7 @@ Three slides, each in one of three states (27 combinations), then the pool.
 | 4 | 5 | Eli, session 1 | Therapy | idea |
 | 5 | 6 | First trip back to Alder Hollow | Alder Hollow | idea |
 | 6 | 7 | "Just one glass" / Elsie at the window | Family / ghost | idea |
-| 7 | 8 | Elsie, beat 1: Approach | Ghost | idea |
+| 7 | 8 | Elsie, beat 1: Approach (3.4) | Ghost | drafted: `dialogue/w2_d08_approach.dialogue` |
 | 8 | 11 | Elsie, beat 2: Confidant (solstice) | Ghost | outlined |
 | 9 | 12 | Eli, session 2: the lock-in | Therapy | idea |
 | 10 | Week 2 | The first Mean night and the pancake morning | Family | idea |
@@ -391,6 +391,38 @@ Three slides, each in one of three states (27 combinations), then the pool.
 | 22 | — | Epilogue slides and the pool | Ending | idea |
 
 ---
+
+### 3.4 Elsie, beat 1 (Approach)
+
+**Day / time:** day 8 (Mon, Jun 18, 2001), on arriving at Alder Hollow · **Location:** the pool and bathhouse · **Type:** ghost beat · **Status:** drafted
+
+**Premise:** The day after the face at the window, the teen walks up to Alder Hollow. The bathhouse is empty except for Kevin, swearing quietly at a pipe (he's there Mondays). A child's cough comes from past the shower stalls, and when the teen looks down, old iron jacks are laid out on the steps. Elsie is heard and felt, never seen.
+
+**Central question:** stop needing. **Goals:** be a teen (a power of your own); restore Alder Hollow (a first look at Elsie's area).
+
+**Demo exception (D8):** she's drawn on day 7 whatever the voices are. In v1.0 the beat waits for Sight or Heart to reach level 3.
+
+**Two decisions, at most 2 voice points (D11):**
+
+| Decision | Option | Voice | Result |
+| --- | --- | --- | --- |
+| How you approach | Help Kevin with the pipe | Grit | He talks while you work: "Pipes knock." He names the locked office: "Been locked since before Benny's dad." Plants beat 3 |
+| | Follow the cough | Sight | Passive Sight 2: "The water under the floor sounds like talking." |
+| | Sit on the steps and wait | Heart | The cough comes once more, closer |
+| How you answer the jacks | Play a round | Heart | A small cold hand helps you catch. "Your go again." "You'll come back tomorrow?" **Not teen time.** |
+| | Read the pattern | Sight, quick, 7 | Pass: the jacks spell E.M., her first clue. Fail: Kevin sweeps them into the drain ("Kids leave junk everywhere"); they turn up on your windowsill tonight |
+| | "I know you're there." | Nerve | The jacks scatter. "I wasn't hiding. Cross my heart." Her tell, heard first here. Kevin: "You say something?" |
+| | Leave them | — | Someone picks them up behind you; they turn up on your windowsill tonight |
+
+**Flags:** `elsie_approached`; `elsie_clue_initials` (Sight pass); `elsie_jacks_on_sill` (fail, or leave them). No Spirit cost.
+
+**Cut, not canon:** "Better than the last one."
+
+**Later payoff:** the jacks as a gift in beat 4; the locked office in beat 3; "Cross my heart" in beat 2.
+
+**Open:** the windowsill moment tonight isn't built yet (the flag waits for it). The beat plays only on day 8; if you skip Alder Hollow that day, it's missed until beats get a "from day" trigger.
+
+**Continuity check:** rule 1 passes (nothing about her family leaving; no Tracy). Rule 3 passes (the trail is open; Kevin is there Mondays). Rule 4 passes (no violence; the cold hand is the only touch). Rule 6 passes (Mon, Jun 18 is day 8). World rule: never confirmed, since Kevin hears only pipes.
 
 ## 4. Choice–consequence matrix
 
