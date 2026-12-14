@@ -75,7 +75,7 @@ Oct 28, 2026 · @Rowan
 | 59 | Endings: a jump to summer 2016, 4 slides with set conditions, every ending bittersweet, and a final playable scene at the Alder Hollow pool (slides revised by 91) | 4 slides with no conditions |
 | 60 | The ending is sorrow and loss: a return after years of longing where things look the same but home is gone. The 2015 fire is mentioned lightly as the theme of repeated mistakes. | Bittersweet endings; the fire undecided |
 | 61 | The demo is week 1, about 570 hours in three phases, and ends Sunday night on a glimpse of Elsie or Tracy (superseded by 66) | A loosely defined vertical slice |
-| 62 | This doc describes the 4-week v1.0. The 12-week plan, Ray, June and other later content move to the appendix tab. | 12-week body with a v1.0 patch in section 11 |
+| 62 | This doc describes the 4-week v1.0. The 12-week plan, Ray, June and other later content move to the Later appendix (docs/design/appendix-later.md). | 12-week body with a v1.0 patch in section 11 |
 | 63 | In v1.0 each ghost answers two voices: Elsie for Sight or Heart, Tracy for Nerve or Grit | Grit and Heart with no ghost |
 | 64 | One arrival rule: a voice at level 3 draws its ghost. Story beats only set how the first meeting plays. | Level 3, level 2 and event triggers |
 | 65 | Voice points: at most 2 a day from activities of 1 hour or more, plus 1 per scripted choice | A point for every action |
@@ -932,7 +932,7 @@ Sources, checked October 29, 2026: [pseudo-random distribution](https://liquiped
 
 ### 5.16 When someone steps in: Disclosure (Later)
 
-**Disclosure is saved for later.** v1.0 doesn't track what the adults around the teen know, and it has no social worker. The full design is in the Later appendix (not yet in docs/; the archived Drive copy has it). In v1.0, the crisis night decides the Mom ending slide (7.5.2), and Kevin's bond opens Benny's lifts (5.10.1).
+**Disclosure is saved for later.** v1.0 doesn't track what the adults around the teen know, and it has no social worker. The full design is in docs/design/appendix-later.md (5.16, written before decisions 88–100). In v1.0, the crisis night decides the Mom ending slide (7.5.2), and Kevin's bond opens Benny's lifts (5.10.1).
 
 ### 5.17 Starting numbers
 
@@ -1165,7 +1165,7 @@ Required: a content warning on launch, an options toggle that softens or skips t
 
 #### 8.2.1 Oscar (Later)
 
-Oscar, the younger brother, is out of v1.0 (decision 88). His arc, trust meter and four beats move to the Later appendix for the 12-week game (not yet in docs/; the archived Drive copy has it).
+Oscar, the younger brother, is out of v1.0 (decision 88). His arc, trust meter and four beats move to docs/design/appendix-later.md for the 12-week game (8.2.1 there, written before decisions 88–100).
 
 ### 8.3 Supporting characters
 
@@ -1182,7 +1182,7 @@ Oscar, the younger brother, is out of v1.0 (decision 88). His arc, trust meter a
 
 ### 8.4 Ghosts
 
-*v1.0 has Elsie and Tracy. Ray and June stay in the lore below, and their full write-ups are in the Later appendix (not yet in docs/; the archived Drive copy has it).*
+*v1.0 has Elsie and Tracy. Ray and June stay in the lore below, and their full write-ups are in docs/design/appendix-later.md (8.4.4 and 8.4.5 there, written before decisions 88–100).*
 
 #### 8.4.1 Rules for every ghost
 

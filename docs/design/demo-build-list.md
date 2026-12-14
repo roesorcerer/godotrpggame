@@ -6,7 +6,7 @@
 
 ## What the demo is
 
-- **Content:** the tutorial week from the appendix tab, days 1–7: Dad's letter, the move-in, the lean-to and workbench, Bruce's barn door, cans and the dump, meeting Lilith, the first therapy session with Eli, the first evening at Alder Hollow on day 1, your first trip back on day 6, and Sunday's warm dinner with Mom's "just one glass." Then days 8–12 of week 2 for the ghost loop.
+- **Content:** the tutorial week from docs/design/summer-calendar.md, days 1–7: Dad's letter, the move-in, the lean-to and workbench, Bruce's barn door, cans and the dump, meeting Lilith, the first therapy session with Eli, the first evening at Alder Hollow on day 1, your first trip back on day 6, and Sunday's warm dinner with Mom's "just one glass." Then days 8–12 of week 2 for the ghost loop.
 - **The ghost loop:** Sunday night, Elsie shows herself at the window for every player. Mon, Jun 18 (day 8): meet her at the bathhouse. Thu, Jun 21 (day 11): the solstice, your first ritual, with Lilith's spellbook (collected from the hollow alder on Wednesday) and herbs. You choose whether to take her in, not yet knowing her lie. Fri, Jun 22 (day 12): Eli's session locks in the choice, and you feel her gift and cost for the first time. Days 9 and 10 pass as one line in the spellbook.
 - **Where it ends:** on the walk out of Eli's office, with a "to be continued / wishlist on Steam" card. Tracy waits for v1.0, so the demo draws Elsie whichever voice is strongest.
 - **Length:** 75–105 minutes on a first play.
@@ -119,7 +119,7 @@ Goal: all ten playable days, from day 1 to day 12, work start to finish. Build e
 
 **Writing** (about 11,000 words; beats and templates in the Story Workbench)
 
-- [ ] The seven days' scenes as in the appendix tab's week 1 (about 5,000 words) \[40\]
+- [ ] The seven days' scenes as in week 1 of docs/design/summer-calendar.md (about 5,000 words) \[40\]
 - [ ] Needles: about 40 lines across Mom and Bruce \[8\]
 - [ ] Voice lines: about 15 per voice \[10\]
 - [ ] Eli's first session (about 1,000 words) \[6\]

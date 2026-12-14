@@ -41,7 +41,7 @@ All applied to the GDD (decision log rows 88–93) and the Demo build list. The 
 - [x] 1.2 pitch, 3.7 core loop, 4.1 objectives: remove "Protect Oscar"; add "Be a teen."
 - [x] 5.6 needs and needles: needles come from Mom and Bruce only; the "golden child" dynamic goes.
 - [x] 7.2.1 crisis night and 7.5 endings: replace with 2.6 and 4.2 here.
-- [x] 8.2.1 Oscar's arc: move to the Later appendix.
+- [x] 8.2.1 Oscar's arc: move to the Later appendix (docs/design/appendix-later.md).
 - [x] 11.4 "never cut" list: remove Oscar.
 - [x] 11.5 and the Demo build list: the new 2001 dates (2.6).
 - [x] 5.14 hobbies, 9.2.1: MySpace becomes AIM.
@@ -189,7 +189,7 @@ The two goals pull against each other and against the house. That's the daily tr
 - Lie: "Nobody would've missed me." Truth: Kevin waited at the window for a year.
 - Echo (never stated): Dad, and Mom on the Fourth, and the teen's own temptation to leave.
 
-**Parked for later:** Oscar (GDD 8.2.1 moves to the appendix).
+**Parked for later:** Oscar (his arc is in docs/design/appendix-later.md).
 
 ### 2.3 Factions
 
