@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://fhvwwxne2wlg" path="res://actors/npcs/mom/mom.tscn" id="20_mom"]
 [ext_resource type="PackedScene" uid="uid://cr1gmixfmgafc" path="res://actors/npcs/bruce/bruce.tscn" id="30_bruce"]
 [ext_resource type="Script" uid="uid://btdi05554oaqj" path="res://world/npc_navigation.gd" id="31_npcnav"]
+[ext_resource type="PackedScene" uid="uid://dg2653y683w8g" path="res://props/ranchinside/chore_spot/chore_spot.tscn" id="40_empties"]
 
 [node name="RanchInterior" type="Node2D" unique_id=1967310553]
 
@@ -99,6 +100,10 @@ position = Vector2(-89, -66)
 
 [node name="fridge" parent="World/Kitchen" unique_id=1394932347 instance=ExtResource("6_1ow8s")]
 position = Vector2(-120, -136)
+
+[node name="EmptiesSpot" parent="World/Kitchen" unique_id=1873305099 instance=ExtResource("40_empties")]
+position = Vector2(-96, -112)
+only_chore = &"sack_empties"
 
 [node name="oven" parent="World/Kitchen" unique_id=537251460 instance=ExtResource("7_nor6o")]
 position = Vector2(-72, -126)

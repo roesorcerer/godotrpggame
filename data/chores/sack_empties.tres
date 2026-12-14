@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ChoreData" format=3]
+
+[ext_resource type="Script" path="res://data/chore_data.gd" id="1_cd"]
+
+[resource]
+script = ExtResource("1_cd")
+id = &"sack_empties"
+display_name = "Sack the empties"
+flavor = "Beer cans and wine bottles, rinsed and bagged. Clearlake pays by the sack."
+room = &"kitchen"
+weekdays = Array[int]([])
+body_cost = 4
+minutes = 30
+requires_flag = &"knows_cans"

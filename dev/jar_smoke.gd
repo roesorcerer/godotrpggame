@@ -71,6 +71,25 @@ func _run() -> void:
 	_check(week_cost >= 55 and week_cost <= 65, "a normal week costs about $60, got $%d" % week_cost)
 	_check(Jar.SHARES.max() < week_cost, "the biggest share is still less than a normal week")
 
+	# --- week 1's money: sack the empties (day 3), the dump on Thursday (day 4) ---
+	GameState.flags = {}
+	GameState.cans = 0
+	GameState.money = 0
+	GameState.day_off = false
+	GameClock.day = 2
+	var sack := ChoreSystem.get_chore(Cans.CHORE_ID)
+	_check(sack != null and not ChoreSystem.is_scheduled_today(sack), "no empties to sack before day 3")
+	GameClock.day = 3
+	EventBus.day_started.emit(3)
+	_check(ChoreSystem.is_scheduled_today(sack), "day 3: sacking the empties is a need")
+	ChoreSystem.credit(sack)
+	_check(Cans.sacks() == 1, "one sack waiting")
+	GameClock.day = 4
+	EventBus.day_started.emit(4)
+	_check(Cans.sacks() == 0 and GameState.money == Cans.PAY_PER_SACK, "Thursday: the dump pays $%d, got $%d" % [Cans.PAY_PER_SACK, GameState.money])
+	GameState.money = 0
+	GameState.chores_done = []
+
 	# --- a short Saturday: Spirit and mood, freeloader on, and a list to write ---
 	GameState.fridge = {}
 	GameClock.day = 13

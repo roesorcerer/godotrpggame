@@ -83,6 +83,8 @@ var drinking := {}
 ## Money hidden under the floorboard, and what getting caught has cost
 ## (the Searches autoload owns the rules). punishment = {day, kind}.
 var stash := 0
+## Sacks of empties waiting for the dump (Cans).
+var cans := 0
 var times_caught := 0
 var punishment := {}
 
@@ -202,6 +204,7 @@ func to_dict() -> Dictionary:
 		"needle_answers": needle_answers,
 		"drinking": drinking,
 		"stash": stash,
+		"cans": cans,
 		"times_caught": times_caught,
 		"punishment": punishment,
 		"teen_time": teen_time,
@@ -236,6 +239,7 @@ func from_dict(data: Dictionary) -> void:
 	needle_answers = data.get("needle_answers", {})
 	drinking = data.get("drinking", {})
 	stash = int(data.get("stash", 0))
+	cans = int(data.get("cans", 0))
 	times_caught = int(data.get("times_caught", 0))
 	punishment = data.get("punishment", {})
 	teen_time = int(data.get("teen_time", 0))
