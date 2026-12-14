@@ -109,6 +109,9 @@ Oct 28, 2026 · @Rowan
 | 93 | **The player's goal: help restore Alder Hollow, and be as much of a teen as possible in spite of the abuse.** "Be a teen" replaces "Protect Oscar" as a thread (4.1), and teen time is tracked (5.0). | Protect Oscar |
 | 94 | **Week 1's jar is meant to come up short.** The only week-1 income is Mom's errand, so the first Saturday teaches what a short jar costs. | Tuning week 1 so the share can be paid |
 | 95 | **Paying short means choosing the groceries.** When the jar is short, Mom buys her own things, and the teen picks what food the money they put in will buy for the week. Paying the full share brings the normal groceries. | A fixed partial delivery |
+| 96 | **Demo exception: Elsie arrives on day 7 whatever the voices are.** In the demo only, she shows at the window on Sunday night and her loop runs days 8–12. v1.0 keeps the level-3 rule (5.3.3), and activity voice points (5.3.1: the first 2 activities of 1 hour or more each day) are the next system built after her day-8 beat. | The demo ghost being whichever of Sight or Nerve is higher |
+| 97 | **The trail to Alder Hollow is open from day 1.** Before day 6 only Benny is there, at the gate: "Board goes up Saturday, kid. Come back then." The walk counts as teen time. | A closed trail before day 6 |
+| 98 | **A normal grocery week costs about $60**, so paying short always buys less food than paying in full. Week 1's money comes from the cans: sack the empties on day 3, redeem them at the Clearlake dump on day 4 (a cans-to-cash stand-in until the dump is built). | Mom's errand as the only week-1 income (94); a $17 grocery list |
 
 ### 0.2 Still open
 
@@ -555,6 +558,7 @@ If a voice is in shadow form, a failed check also raises that shadow by 1.
 #### 5.3.3 When the ghosts arrive
 
 - **A voice that reaches level 3 draws its ghost.** This is the only arrival rule. The ghost shows itself briefly that night, then waits at its Alder Hollow area.
+- **Demo exception (decision 96):** in the demo only, Elsie arrives on day 7 whatever the voices are, so her loop (days 8–12) always plays. The level-3 rule holds in v1.0.
 - **v1.0 has two ghosts for four voices.** Elsie answers Sight or Heart. Tracy answers Nerve or Grit. The first voice in each pair to reach level 3 draws that ghost.
 - **Ghosts come in the order you build your voices.** A focused player usually draws one at the end of week 1 and the other in week 2 or 3, if they use that pair's voices at all. A player who stays in one pair can finish the summer with one ghost. A player who spreads out usually draws both in week 2.
 - **Before a ghost appears,** its voices speak as plain inner voices (italic text, no portrait). Once you meet the ghost, the voice that drew it speaks with their face and personality.
@@ -1351,6 +1355,8 @@ The dump is outside town in Clearlake, about 45 minutes each way by car. It has 
 3. **Day 4:** errand to Cobble Creek; meet Lilith.
 4. **Day 5 (Fri, Jun 15):** first therapy session, with a one-card review.
 5. **Day 6:** your first trip back to Alder Hollow, the job board, and your strongest voice stirring at its area.
+
+The trail is open from day 1 (decision 97). Before day 6, Benny is alone at the gate: "Board goes up Saturday, kid. Come back then." The walk still counts as teen time. Week 1's money comes from the cans (day 3 sack, day 4 dump; decision 98).
 
 The first ghost shows itself once a voice reaches level 3 (5.3.3). The demo continues through Elsie's first loop, days 8–12 (see the Demo build list tab). The full week is in the appendix tab.
 

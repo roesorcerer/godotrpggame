@@ -48,7 +48,16 @@ All applied to the GDD (decision log rows 88–93) and the Demo build list. The 
 - [x] 7.5: "ten years later" becomes fifteen; the teen is about 29, not 24. The 2016 year and the fire stay.
 - [x] The resort is **Alder Hollow** in game text, not Pine Grove (decision 68).
 
-### 0.3 Still open
+### 0.3 Decided on Dec 14, 2026
+
+| # | Decision | What it changes |
+| --- | --- | --- |
+| D8 | **Demo only: Elsie arrives on day 7 whatever the voices are.** | The demo always plays her loop (days 8–12). v1.0 keeps the level-3 rule; activity voice points are built next (GDD decision 96). |
+| D9 | **The trail to Alder Hollow stays open.** Before day 6, only Benny is there: "Board goes up Saturday, kid. Come back then." | The walk counts as teen time (GDD decision 97). |
+| D10 | **A normal grocery week costs about $60; week 1's money comes from the cans** (day 3 sack, day 4 Clearlake dump). | Short always means less food (GDD decision 98). |
+| D11 | **Elsie beat 1 has two decisions:** how you approach, and how you answer the jacks. At most 2 voice points. Playing jacks with her is not teen time. | 3.4 beat 7. |
+
+### 0.4 Still open
 
 - [ ] Does the custody secret still fit without Oscar? (Proposed version in 2.2.)
 - [ ] Names: the video store clerk, 1–2 townies, 4 regulars, the Mayacamas rep.
