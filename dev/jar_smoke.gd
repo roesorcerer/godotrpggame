@@ -64,6 +64,13 @@ func _run() -> void:
 	Jar.settle()
 	_check(_food() == full, "Saturday only shops once")
 
+	# --- the normal week is about $60, so short always buys less (decision 98) ---
+	var week_cost := 0
+	for g in Jar.groceries():
+		week_cost += g.price * g.weekly_packs
+	_check(week_cost >= 55 and week_cost <= 65, "a normal week costs about $60, got $%d" % week_cost)
+	_check(Jar.SHARES.max() < week_cost, "the biggest share is still less than a normal week")
+
 	# --- a short Saturday: Spirit and mood, freeloader on, and a list to write ---
 	GameState.fridge = {}
 	GameClock.day = 13
@@ -78,9 +85,9 @@ func _run() -> void:
 	_check(GameState.has_flag(Jar.SHORT_FLAG), "short sets jar_short")
 	var freeloaders := Needles.all().filter(func(n): return n.daily and Needles.fits(n))
 	_check(not freeloaders.is_empty(), "the freeloader needles fit while jar_short is set")
-	Jar.buy({&"frozen_pizza": 1, &"bread": 5})       # $4 pizza, then $2 loaves while money lasts
+	Jar.buy({&"frozen_pizza": 1, &"bread": 5})       # $5 pizza, then $2 loaves while money lasts
 	_check(GameState.fridge.get(&"frozen_pizza", 0) == 1, "bought the pizza")
-	_check(GameState.fridge.get(&"bread", 0) == 2, "and one loaf with the $3 left, got %d" % GameState.fridge.get(&"bread", 0))
+	_check(GameState.fridge.get(&"bread", 0) == 2, "and one loaf with the $2 left, got %d" % GameState.fridge.get(&"bread", 0))
 	_check(Jar.list_budget() == -1, "the list is done")
 
 	# --- paid, but a drinking night raided the can: blamed anyway ---

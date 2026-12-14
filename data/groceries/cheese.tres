@@ -9,5 +9,5 @@ item = &"cheese"
 display_name = "American cheese"
 pack_name = "a pack of slices"
 pack_size = 4
-price = 2
-weekly_packs = 1
+price = 3
+weekly_packs = 2

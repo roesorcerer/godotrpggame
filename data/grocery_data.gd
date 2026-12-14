@@ -15,7 +15,9 @@ extends Resource
 @export var pack_name := ""
 ## Items per pack.
 @export_range(1, 24) var pack_size := 1
-## Whole dollars per pack, 2001 prices.
+## Whole dollars per pack, 2001 small-town prices (Proposed). The normal
+## week (price x weekly_packs, summed) should come to about $60 (decision 98),
+## so a short jar - at most $40 - always buys less than a paid one.
 @export_range(1, 20) var price := 1
 ## Packs a normal (paid) week brings home.
 @export_range(0, 10) var weekly_packs := 1

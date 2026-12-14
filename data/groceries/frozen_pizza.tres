@@ -9,5 +9,5 @@ item = &"frozen_pizza"
 display_name = "Frozen pizza"
 pack_name = "one pizza"
 pack_size = 1
-price = 4
-weekly_packs = 1
+price = 5
+weekly_packs = 4
