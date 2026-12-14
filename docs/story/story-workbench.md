@@ -53,9 +53,12 @@ All applied to the GDD (decision log rows 88–93) and the Demo build list. The 
 | # | Decision | What it changes |
 | --- | --- | --- |
 | D8 | **Demo only: Elsie arrives on day 7 whatever the voices are.** | The demo always plays her loop (days 8–12). v1.0 keeps the level-3 rule; activity voice points are built next (GDD decision 96). |
-| D9 | **The trail to Alder Hollow stays open.** Before day 6, only Benny is there: "Board goes up Saturday, kid. Come back then." | The walk counts as teen time (GDD decision 97). |
+| D9 | **The trail to Alder Hollow stays open.** Before day 6, only Benny is there: "Board goes up Saturday, kid. Come back then." | The walk counts as teen time on days 2–5 (GDD decisions 97, 99). |
 | D10 | **A normal grocery week costs about $60; week 1's money comes from the cans** (day 3 sack, day 4 Clearlake dump). | Short always means less food (GDD decision 98). |
 | D11 | **Elsie beat 1 has two decisions:** how you approach, and how you answer the jacks. At most 2 voice points. Playing jacks with her is not teen time. | 3.4 beat 7. |
+| D12 | **The walk to Alder Hollow is teen time only on days 2–5.** From day 6 it's travel. | GDD decision 99. |
+| D13 | **Elsie's approach plays on the first Alder Hollow visit on days 8–10.** No visit by the night of day 10: the jacks turn up on the windowsill. The solstice plays either way. | 3.4; beat 8 can't depend on `elsie_approached`. GDD decision 99. |
+| D14 | **docs/ in the repo is the only source of truth.** The Drive copies are archived. | GDD decision 100. |
 
 ### 0.4 Still open
 
@@ -373,8 +376,8 @@ Three slides, each in one of three states (27 combinations), then the pool.
 | 4 | 5 | Eli, session 1 | Therapy | idea |
 | 5 | 6 | First trip back to Alder Hollow | Alder Hollow | idea |
 | 6 | 7 | "Just one glass" / Elsie at the window | Family / ghost | idea |
-| 7 | 8 | Elsie, beat 1: Approach (3.4) | Ghost | drafted: `dialogue/w2_d08_approach.dialogue` |
-| 8 | 11 | Elsie, beat 2: Confidant (solstice) | Ghost | outlined |
+| 7 | 8–10 | Elsie, beat 1: Approach (3.4) | Ghost | drafted: `dialogue/w2_d08_approach.dialogue` |
+| 8 | 11 | Elsie, beat 2: Confidant (solstice). Must not require `elsie_approached` (D13) | Ghost | outlined |
 | 9 | 12 | Eli, session 2: the lock-in | Therapy | idea |
 | 10 | Week 2 | The first Mean night and the pancake morning | Family | idea |
 | 11 | Week 2 | A teen day: Lilith's place, Ola, the tarantulas (teen time with a cost at home) | Teen time | idea |
@@ -394,7 +397,7 @@ Three slides, each in one of three states (27 combinations), then the pool.
 
 ### 3.4 Elsie, beat 1 (Approach)
 
-**Day / time:** day 8 (Mon, Jun 18, 2001), on arriving at Alder Hollow · **Location:** the pool and bathhouse · **Type:** ghost beat · **Status:** drafted
+**Day / time:** the first Alder Hollow visit on days 8–10 (Mon, Jun 18 – Wed, Jun 20, 2001) (D13) · **Location:** the pool and bathhouse · **Type:** ghost beat · **Status:** drafted
 
 **Premise:** The day after the face at the window, the teen walks up to Alder Hollow. The bathhouse is empty except for Kevin, swearing quietly at a pipe (he's there Mondays). A child's cough comes from past the shower stalls, and when the teen looks down, old iron jacks are laid out on the steps. Elsie is heard and felt, never seen.
 
@@ -420,7 +423,9 @@ Three slides, each in one of three states (27 combinations), then the pool.
 
 **Later payoff:** the jacks as a gift in beat 4; the locked office in beat 3; "Cross my heart" in beat 2.
 
-**Open:** the windowsill moment tonight isn't built yet (the flag waits for it). The beat plays only on day 8; if you skip Alder Hollow that day, it's missed until beats get a "from day" trigger.
+**The windowsill** (`dialogue/w2_jacks_sill.dialogue`, no choices, no points): if the jacks went down the drain or were left, they're on your sill that night (beat `d08_jacks_sill`). If you never visit on days 8–10, they turn up there on the night of day 10 instead (beat `d10_jacks_missed`, sets `elsie_jacks_on_sill`). A night scene plays at 9 PM, or at bedtime if you go to bed first.
+
+**For beat 2 (the solstice, day 11):** it must play whether or not `elsie_approached` is set. A player who only met the jacks on the windowsill meets Elsie for the first time there.
 
 **Continuity check:** rule 1 passes (nothing about her family leaving; no Tracy). Rule 3 passes (the trail is open; Kevin is there Mondays). Rule 4 passes (no violence; the cold hand is the only touch). Rule 6 passes (Mon, Jun 18 is day 8). World rule: never confirmed, since Kevin hears only pipes.
 

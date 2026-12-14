@@ -110,8 +110,10 @@ Oct 28, 2026 · @Rowan
 | 94 | **Week 1's jar is meant to come up short.** The only week-1 income is Mom's errand, so the first Saturday teaches what a short jar costs. | Tuning week 1 so the share can be paid |
 | 95 | **Paying short means choosing the groceries.** When the jar is short, Mom buys her own things, and the teen picks what food the money they put in will buy for the week. Paying the full share brings the normal groceries. | A fixed partial delivery |
 | 96 | **Demo exception: Elsie arrives on day 7 whatever the voices are.** In the demo only, she shows at the window on Sunday night and her loop runs days 8–12. v1.0 keeps the level-3 rule (5.3.3), and activity voice points (5.3.1: the first 2 activities of 1 hour or more each day) are the next system built after her day-8 beat. | The demo ghost being whichever of Sight or Nerve is higher |
-| 97 | **The trail to Alder Hollow is open from day 1.** Before day 6 only Benny is there, at the gate: "Board goes up Saturday, kid. Come back then." The walk counts as teen time. | A closed trail before day 6 |
+| 97 | **The trail to Alder Hollow is open from day 1.** Before day 6 only Benny is there, at the gate: "Board goes up Saturday, kid. Come back then." The walk counts as teen time (on days 2–5 only: 99). | A closed trail before day 6 |
 | 98 | **A normal grocery week costs about $60**, so paying short always buys less food than paying in full. Week 1's money comes from the cans: sack the empties on day 3, redeem them at the Clearlake dump on day 4 (a cans-to-cash stand-in until the dump is built). | Mom's errand as the only week-1 income (94); a $17 grocery list |
+| 99 | **Walking to Alder Hollow is teen time only on days 2–5**, wandering before the board opens. From day 6 the walk is travel. **Story beats can have a window** (from_day/until_day): Elsie's approach plays on the first Alder Hollow visit on days 8–10. With no visit by the night of day 10, the jacks turn up on the windowsill instead. The solstice (day 11) plays either way. | Teen time for every walk (97); the approach on day 8 only |
+| 100 | **The repo's docs/ folder is the only source of truth** (GDD, Story Workbench, Summer calendar, Demo build list, UI style guide). The Drive copies are archived. | The GDD's Google Doc tabs |
 
 ### 0.2 Still open
 
@@ -122,7 +124,7 @@ Ticked items are decided. Unticked items are the next round, in priority order.
 - [x] **1. Oscar's arc.** Moved to Later (decision 88).
 - [x] **2.** Ending conditions. Done (7.5): fifteen years later, 3 slides, a final scene at the pool. The 2015 fire is mentioned lightly.
 - [x] **3.** Scope and production plan. Done (section 11): a 4-week, 3–5 hour v1.0 with 2 ghosts, a demo first, solo at about 15 hours a week.
-- [x] **4. Week-1 vertical slice.** Done: see the Demo build list tab (about 615 hours, ending on Elsie's first full loop).
+- [x] **4. Week-1 vertical slice.** Done: see docs/design/demo-build-list.md (about 615 hours, ending on Elsie's first full loop).
 - [ ] **5. The family's beats.** Mom's and Bruce's week-by-week beats are proposed in the Story Workbench (2.6): Mom's "promise" arc, her dates, the bank letter. Approve or change them.
 - [ ] **6. Supporting cast.** Names and roles for the video store clerk, one or two townies, 4 returning regulars, and a Mayacamas rep.
 - [ ] **7. UI screens.** Mockups for the spellbook, the family computer (AIM, eBay), the workbench, the ritual screen, the ghost journal and the jar.
@@ -930,7 +932,7 @@ Sources, checked October 29, 2026: [pseudo-random distribution](https://liquiped
 
 ### 5.16 When someone steps in: Disclosure (Later)
 
-**Disclosure is saved for later.** v1.0 doesn't track what the adults around the teen know, and it has no social worker. The full design is in the appendix tab. In v1.0, the crisis night decides the Mom ending slide (7.5.2), and Kevin's bond opens Benny's lifts (5.10.1).
+**Disclosure is saved for later.** v1.0 doesn't track what the adults around the teen know, and it has no social worker. The full design is in the Later appendix (not yet in docs/; the archived Drive copy has it). In v1.0, the crisis night decides the Mom ending slide (7.5.2), and Kevin's bond opens Benny's lifts (5.10.1).
 
 ### 5.17 Starting numbers
 
@@ -1163,7 +1165,7 @@ Required: a content warning on launch, an options toggle that softens or skips t
 
 #### 8.2.1 Oscar (Later)
 
-Oscar, the younger brother, is out of v1.0 (decision 88). His arc, trust meter and four beats move to the appendix tab for the 12-week game.
+Oscar, the younger brother, is out of v1.0 (decision 88). His arc, trust meter and four beats move to the Later appendix for the 12-week game (not yet in docs/; the archived Drive copy has it).
 
 ### 8.3 Supporting characters
 
@@ -1180,7 +1182,7 @@ Oscar, the younger brother, is out of v1.0 (decision 88). His arc, trust meter a
 
 ### 8.4 Ghosts
 
-*v1.0 has Elsie and Tracy. Ray and June stay in the lore below, and their full write-ups are in the appendix tab.*
+*v1.0 has Elsie and Tracy. Ray and June stay in the lore below, and their full write-ups are in the Later appendix (not yet in docs/; the archived Drive copy has it).*
 
 #### 8.4.1 Rules for every ghost
 
@@ -1356,9 +1358,9 @@ The dump is outside town in Clearlake, about 45 minutes each way by car. It has 
 4. **Day 5 (Fri, Jun 15):** first therapy session, with a one-card review.
 5. **Day 6:** your first trip back to Alder Hollow, the job board, and your strongest voice stirring at its area.
 
-The trail is open from day 1 (decision 97). Before day 6, Benny is alone at the gate: "Board goes up Saturday, kid. Come back then." The walk still counts as teen time. Week 1's money comes from the cans (day 3 sack, day 4 dump; decision 98).
+The trail is open from day 1 (decision 97). Before day 6, Benny is alone at the gate: "Board goes up Saturday, kid. Come back then." Those walks count as teen time; from day 6 the walk is travel (decision 99). Week 1's money comes from the cans (day 3 sack, day 4 dump; decision 98).
 
-The first ghost shows itself once a voice reaches level 3 (5.3.3). The demo continues through Elsie's first loop, days 8–12 (see the Demo build list tab). The full week is in the appendix tab.
+The first ghost shows itself once a voice reaches level 3 (5.3.3). The demo continues through Elsie's first loop, days 8–12 (see docs/design/demo-build-list.md). The full week is in docs/design/summer-calendar.md.
 
 ### 9.4 Optional areas (later)
 
@@ -1396,7 +1398,7 @@ A Clear Lake day trip and the county fair on a fixed late-summer date. (The wood
 ### 10.2 Roadmap
 
 1. **M4: Core rework.** The clock moves only on actions, Spirit and Body replace Gas, needs and requests replace the checklist, and farming becomes ranch clearing and two crops. *Goal: the current house plays one full day of the new loop.*
-2. **M5: Demo.** Weeks 1–2 as listed in the Demo build list tab, with one full ghost loop. *Goal: a stranger plays it, makes a real ghost choice, and can say what the game is about.*
+2. **M5: Demo.** Weeks 1–2 as listed in docs/design/demo-build-list.md, with one full ghost loop. *Goal: a stranger plays it, makes a real ghost choice, and can say what the game is about.*
 3. **M6: Weeks 2–4.** Both ghost stories, the drinking model, hallucinations, the walk home and restoration. *Goal: the whole summer plays through to the crisis night.*
 4. **M7: Finish.** The crisis night, epilogue, audio, accessibility, playtests, balance and store assets. *Goal: v1.0 ships.*
 
@@ -1470,7 +1472,7 @@ These are estimates for planning. Removing Oscar and three ending slides should 
 
 | System | v1.0 | Later |
 | --- | --- | --- |
-| Summer | 4 weeks, June 11 – July 8, 2001 (11.5) | The 12-week calendar (appendix tab) |
+| Summer | 4 weeks, June 11 – July 8, 2001 (11.5) | The 12-week calendar (docs/design/summer-calendar.md) |
 | Inner voices | All four, as plain inner voices | — |
 | Ghosts | **Elsie and Tracy**, full stories; a voice at **level 3** draws its ghost | Ray and June (Grit and Heart get faces), the steam memo, the Mayacamas subplot |
 | Meters | Spirit, Body, hallucinations, the walk home, sick day, police pickup | Burnout tiers, growth spurts |
@@ -1499,12 +1501,12 @@ These are estimates for planning. Removing Oscar and three ending slides should 
 
 | Week | Dates (2001) | Phase | Key beats |
 | --- | --- | --- | --- |
-| 1 | Jun 11–17 | Honeymoon (**the demo**) | The tutorial week as written in the appendix tab; one glass of wine on Sunday; Elsie shows herself |
+| 1 | Jun 11–17 | Honeymoon (**the demo**) | The tutorial week as written in docs/design/summer-calendar.md; one glass of wine on Sunday; Elsie shows herself |
 | 2 | Jun 18–24 | Cracks | Drinking starts; meet the first ghost; the solstice ritual (Thu, Jun 21); Friday therapy (Jun 22) locks it in, where the demo ends; a grocery shortfall; the first salvage and the first eBay listing |
 | 3 | Jun 25 – Jul 1 | Parentified | Second ghost; the power shutoff notice; the bank letter and Bruce's branch point; Mom's promise; ghost truths come out |
 | 4 | Jul 2–8 | Breaking point and resolution | **The Fourth of July (Wed, day 24): fireworks at Alder Hollow and the crisis night** (red-flag fire danger, Mom drunk at the wheel); the aftermath; final therapy (Fri, Jul 6); **the buyout meeting (Sun, Jul 8, day 28)**; the epilogue |
 
-Drinking odds, the jar and Revival use the 28-day values in 5.15, 5.10.2 and 5.13. The 12-week plan is in the appendix tab.
+Drinking odds, the jar and Revival use the 28-day values in 5.15, 5.10.2 and 5.13. The 12-week plan is in docs/design/summer-calendar.md.
 
 ### 11.6 Working rules for a solo developer
 

@@ -4,7 +4,7 @@
 
 *This is the **full 12-week vision**. The first release (v1.0) is a 4-week summer, Mon, Jun 11 – Sun, Jul 8, 2001, with the crisis night on Wed, Jul 4 (day 24); see GDD 11.5 and the Story Workbench (2.6). Week 1 below is the v1.0 tutorial and the demo (GDD 9.3).*
 
-*Updated Dec 14, 2026: moved from 2006 to 2001 (GDD decision 89), Oscar removed (88), the crisis night is about Mom (90), the resort is Alder Hollow in game text (68), and week 1 matches decisions 81, 86 and 96–98. Copied from the Drive tab, which still has the old version.*
+*Updated Dec 14, 2026: moved from 2006 to 2001 (GDD decision 89), Oscar removed (88), the crisis night is about Mom (90), the resort is Alder Hollow in game text (68), and week 1 matches decisions 81, 86 and 96–98. The Drive copy is archived; this file is the source of truth (decision 100).*
 
 ## At a glance
 
