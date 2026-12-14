@@ -35,7 +35,7 @@ Labels: **Decided** is from the GDD or from your answers on Dec 11. **Proposed**
 
 ### 0.2 GDD changes these decisions need (Done, Dec 11)
 
-All applied to the GDD (decision log rows 88–93) and the Demo build list. The Summer calendar (12-week plan) still uses 2006 and Oscar.
+All applied to the GDD (decision log rows 88–93) and the Demo build list. The Summer calendar (12-week plan) was updated on Dec 14: docs/design/summer-calendar.md, 2001 dates, Oscar removed.
 
 - [x] Decision log: add rows for D1–D4.
 - [x] 1.2 pitch, 3.7 core loop, 4.1 objectives: remove "Protect Oscar"; add "Be a teen."

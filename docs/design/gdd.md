@@ -8,7 +8,7 @@ Oct 28, 2026 · @Rowan
 
 **v0.4 (Nov 2, 2026): the 4-week v1.0 is now the main body of this doc.** Anything only for the 12-week game lives in Summer calendar. Rows 62–71 come from the design review. Their numbers are starting values for playtesting.
 
-**v0.5 (Dec 11, 2026): Oscar is out of v1.0, the year is 2001, and the crisis night is about Mom (rows 88–93).** Story direction, beats and continuity rules live in the Eggshells Story Workbench. The Summer calendar (12-week plan) still uses 2006 and Oscar and hasn't been updated.
+**v0.5 (Dec 11, 2026): Oscar is out of v1.0, the year is 2001, and the crisis night is about Mom (rows 88–93).** Story direction, beats and continuity rules live in the Eggshells Story Workbench. The Summer calendar (12-week plan) is now docs/design/summer-calendar.md, updated to 2001 without Oscar (Dec 14).
 
 ### 0.1 Decision log
 
